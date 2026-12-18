@@ -481,14 +481,14 @@ export const projects = [
         'Análise da página aberta ou de um print, com OCR feito no próprio navegador (Tesseract.js).',
         'Critérios com pesos definidos no código da API; capturas com pouco texto viram "análise não conclusiva", sem nota.',
         'Parecer opcional de um modelo de IA com indícios a favor e contra, sem presumir autor, data ou fonte.',
-        'Histórico por instalação; Supabase em produção e SQLite no ambiente local.',
+        'Histórico por instalação, com credencial assinada pela API; Supabase em produção e SQLite no ambiente local.',
         'Site educativo gerado por um script Node sem dependências: metodologia, critérios e artigos.',
       ],
       en: [
         'Analyses the open page or a screenshot, with OCR running in the browser (Tesseract.js).',
         'Weighted criteria defined in the API code; captures with too little text become an "inconclusive analysis" with no score.',
         'Optional AI opinion listing signs for and against, without assuming author, date or source.',
-        'Per-install history; Supabase in production and SQLite locally.',
+        'Per-install history with a credential signed by the API; Supabase in production and SQLite locally.',
         'Educational website built by a dependency-free Node script: method, criteria and articles.',
       ],
     },
@@ -500,11 +500,13 @@ export const projects = [
     challenges: {
       pt: [
         'OCR empacotado sem avaliação dinâmica de código, como exige a revisão da Mozilla.',
+        'Trocar o identificador livre de cada instalação por uma credencial assinada, para ninguém ler o histórico de outra pessoa.',
         'Guardar o mínimo: o histórico salva só um trecho curto do texto analisado.',
         'Testes automatizados da API com node:test.',
       ],
       en: [
         'Bundled OCR without dynamic code evaluation, as Mozilla review requires.',
+        "Replacing a free-form install identifier with a signed credential, so nobody can read someone else's history.",
         'Keeping the minimum: history stores only a short excerpt of the analysed text.',
         'Automated API tests with node:test.',
       ],
