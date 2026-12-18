@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "title": "Savio Junior | Desenvolvimento, infraestrutura e TI",
+    "description": "Portfólio de Savio Busana Beckhauser Junior, estudante de Ciência da Computação na UNIVALI e estagiário de TI na Elastri Engenharia. Projetos em Python e JavaScript, APIs, bancos de dados, Docker e Proxmox.",
+    "ogLocale": "pt_BR",
+    "ogImageAlt": "Savio Junior: projetos de desenvolvimento, infraestrutura e TI",
+    "jobTitle": "Estagiário de TI"
+  },
+  "a11y": {
+    "skip": "Pular para o conteúdo",
+    "home": "Savio Junior, início",
+    "mainNav": "Principal",
+    "mobileNav": "Menu",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "language": "Idioma",
+    "github": "Meu GitHub",
+    "chapters": "Seções da página",
+    "newTab": "abre em nova aba"
+  },
+  "nav": {
+    "projects": "Projetos",
+    "architecture": "Arquitetura",
+    "stack": "Stack",
+    "about": "Trajetória",
+    "contact": "Contato"
+  },
+  "header": {
+    "themeDark": "Escuro",
+    "themeLight": "Claro",
+    "toLight": "Ativar tema claro",
+    "toDark": "Ativar tema escuro",
+    "scene": "3D",
+    "sceneOn": "Desligar cena 3D",
+    "sceneOff": "Ligar cena 3D"
+  },
+  "hero": {
+    "kicker": "Desenvolvimento, infraestrutura e TI",
+    "lead": "Estudante de Ciência da Computação na UNIVALI e estagiário de TI na Elastri Engenharia.",
+    "detail": "Tenho experiência prática com desenvolvimento, infraestrutura e administração de servidores: Python e JavaScript, APIs, bancos de dados, Docker e Proxmox.",
+    "ctaProjects": "Ver projetos",
+    "ctaContact": "Falar comigo",
+    "scroll": "Role para ver os projetos",
+    "sceneLabel": "Cena 3D decorativa: um núcleo e uma estação para cada projeto"
+  },
+  "projects": {
+    "eyebrow": "01 / Projetos",
+    "title": "Projetos.",
+    "intro": "Organizados por sistema: cada bloco é um projeto inteiro, com as partes que o compõem. Projetos com código-fonte privado estão indicados.",
+    "filterLabel": "Filtrar por área",
+    "all": "Todas as áreas",
+    "countOne": "1 parte nesta área",
+    "countMany": "{n} partes nesta área",
+    "empty": "Nenhum projeto nesta área.",
+    "status": "Status",
+    "problem": "Problema",
+    "features": "O que faz",
+    "tech": "Tecnologias",
+    "role": "Minha participação",
+    "challenges": "Desafios técnicos",
+    "demo": "Demonstração",
+    "details": "Como funciona",
+    "private": "código-fonte privado",
+    "closed": "código fechado",
+    "partial": "parte do código é aberta",
+    "public": "código aberto",
+    "shotsLabel": "Telas reais",
+    "openImage": "Abrir imagem em tamanho real",
+    "pendingShots": "Sem prints por enquanto",
+    "partOf": "Parte do",
+    "alsoTitle": "Também no ecossistema"
+  },
+  "arch": {
+    "eyebrow": "02 / Arquitetura",
+    "title": "Como o ecossistema se conecta.",
+    "intro": "Diagrama simplificado do ecossistema YOSHI, sem endereços nem nomes de máquinas. Escolha um cenário para ver o caminho dos dados.",
+    "scenarios": "Cenários",
+    "down": "fora do ar",
+    "home": "casa",
+    "diagramLabel": "Diagrama da arquitetura do ecossistema YOSHI"
+  },
+  "stack": {
+    "eyebrow": "03 / Stack",
+    "title": "Tecnologias.",
+    "intro": "O que uso nos projetos acima. Cada item mostra onde ele aparece; não há nível nem nota.",
+    "usedIn": "Usado em",
+    "studying": "Estudando",
+    "studyingNote": "Linguagens que estudo fora dos projetos."
+  },
+  "terminal": {
+    "eyebrow": "~/savio",
+    "title": "Prefere o terminal?",
+    "intro": "Navegue pelo portfólio com alguns comandos. Comece com help.",
+    "inputLabel": "Comando do terminal",
+    "run": "Executar comando",
+    "log": "Respostas do terminal",
+    "welcome": "projetos, tecnologias e experiência.",
+    "hint": "Digite help ou escolha um comando abaixo.",
+    "noscript": "Ver os projetos"
+  },
+  "about": {
+    "eyebrow": "04 / Trajetória",
+    "title": "Sobre mim.",
+    "intro": "Curso Ciência da Computação na UNIVALI e faço estágio de TI na Elastri Engenharia. Fora do trabalho, desenvolvo e opero os projetos desta página: bots, APIs, ferramentas para navegador e o servidor em casa onde eles rodam.",
+    "photoAlt": "Foto de Savio Busana Beckhauser Junior",
+    "linkedin": "Conectar no LinkedIn"
+  },
+  "contact": {
+    "eyebrow": "05 / Contato",
+    "title": "Fale comigo.",
+    "intro": "Por e-mail ou pelas redes abaixo.",
+    "mailLabel": "Enviar e-mail para Savio",
+    "copy": "Copiar e-mail",
+    "copied": "E-mail copiado.",
+    "copyFail": "Copie o endereço acima."
+  },
+  "footer": {
+    "rights": "© 2026 Savio Busana Beckhauser Junior",
+    "top": "Voltar ao início",
+    "source": "Código do site"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "text": "Este endereço não existe. Volte ao portfólio:",
+    "link": "Ir para o início"
+  },
+  "js": {
+    "help": "comandos: projects, stack, whoami, contact, open <projeto>, clear",
+    "notFound": "Comando não encontrado. Digite help.",
+    "opened": "Projeto aberto na página.",
+    "studying": "Estudando",
+    "whoamiRole": "Estagiário de TI na Elastri Engenharia.",
+    "whoamiPrev": "Antes: estágio de TI no Colégio Jardim Anchieta.",
+    "whoamiStudy": "Ciência da Computação na UNIVALI, em andamento.",
+    "sceneUnavailable": "Cena 3D indisponível neste navegador; mantida a arte estática."
+  }
+}
