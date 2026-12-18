@@ -1,73 +1,104 @@
 # saviodebug.github.io
 
-Código do meu portfólio pessoal, publicado em <https://saviodebug.github.io/> pelo GitHub Pages.
+Código do meu portfólio, publicado em <https://saviodebug.github.io/> pelo GitHub Pages.
 
-Sou Savio Busana Beckhauser Junior, estudante de Ciência da Computação na Univali e estagiário de TI na Elastri Engenharia. O site reúne meus projetos, as tecnologias que uso e meus contatos, em português e em inglês.
+Sou Savio Busana Beckhauser Junior, estudante de Ciência da Computação na UNIVALI e estagiário de TI na Elastri Engenharia. O site reúne meus projetos, a arquitetura do ecossistema que mantenho, as tecnologias que uso e meus contatos, em português e em inglês.
 
-## Projetos apresentados
+## Projetos
 
-Em destaque, nesta ordem:
+<!-- projetos:inicio -->
 
-- [ConfereAí](https://github.com/saviodebug/ConfereAi): extensão Manifest V3 com API em Node.js, OCR local e histórico no Supabase, e o [site educativo](https://confereai-site.vercel.app/). Feitos com Carolina Jardim Ribeiro.
-- [YoshiBot](https://github.com/saviodebug/YoshiBot): bot para Discord em Python com tickets, moderação e avisos do YouTube.
-- Painel do homelab (`yoshi-homelab-panel`): painel na Vercel que lê o estado do servidor Proxmox num PostgreSQL, sem expor o servidor.
-- Tickets e verificação (`yoshi-tickets`): funções serverless para transcripts de tickets e verificação de membros por OAuth do Discord.
-- [yoshi-watchdog](https://github.com/saviodebug/yoshi-watchdog): vigia externo no GitHub Actions.
-- Infraestrutura do homelab: Proxmox, contingência com lease e fencing token, backups.
+_Seção gerada a partir de `src/data/projects.mjs` do [portfólio](https://github.com/saviodebug/saviodebug.github.io). Não edite à mão._
 
-Os itens sem link têm código ainda privado. No site eles aparecem com o rótulo "Código em preparação para publicação" (elemento `.pending-link` com `data-repo`); quando o repositório ficar público, troque o rótulo por um link.
+### ConfereAí
 
-Na faixa "Também no GitHub" ficam o YOSHI Control Studio ([Macro-Yoshi](https://github.com/saviodebug/Macro-Yoshi), aplicação comercial de código fechado; o repositório tem a documentação e as versões) e o código deste site.
+Extensão de navegador e site educativo sobre verificação de notícias, feitos em dupla com Carolina Jardim Ribeiro.
+
+| | Projeto | O que é | Áreas |
+| :---: | :--- | :--- | :--- |
+| <img src="assets/images/projects/confereai-logo.webp" width="40" height="40" alt="" /> | **[ConfereAí](https://github.com/saviodebug/ConfereAi)**<br><sub>[site do projeto](https://confereai-site.vercel.app/) · parte do código é aberta</sub> | Extensão de navegador (Manifest V3) que aponta sinais de risco em notícias, com OCR local, API em Node.js/Express e site educativo. Com Carolina Jardim Ribeiro. | Web, Backend e APIs, IA, Bancos de dados, Software |
+
+### Ecossistema YOSHI
+
+Um conjunto de serviços que mantenho para uma comunidade e um produto no Discord: o bot de atendimento, os serviços web de apoio, o painel de operação e a infraestrutura em que tudo roda, com monitoramento e troca automática de servidor. Cada parte abaixo é um pedaço do mesmo sistema.
+
+| | Projeto | O que é | Áreas |
+| :---: | :--- | :--- | :--- |
+| <img src="assets/images/projects/yoshi-community.webp" width="40" height="40" alt="" /> | **[YoshiBot](https://github.com/saviodebug/YoshiBot)**<br><sub>parte do código é aberta</sub> | Bot de Discord em Python: atendimento de tickets com IA, assistente da equipe, moderação, logs e troca automática de servidor. v1 aberta; versão atual privada. | Bots e automação, IA, Backend e APIs, Bancos de dados |
+| <img src="assets/images/projects/tickets.svg" width="40" height="40" alt="" /> | **Yoshi Tickets**<br><sub>código-fonte privado</sub> | Funções serverless em Node.js: transcripts de tickets por link secreto e verificação de membros com OAuth 2.0 do Discord, guardando só o HMAC do IP. | Web, Backend e APIs, Bancos de dados |
+| <img src="assets/images/projects/homelab.svg" width="40" height="40" alt="" /> | **Painel do homelab**<br><sub>código-fonte privado</sub> | Painel web para acompanhar e operar o servidor de casa sem expô-lo: lê o estado num PostgreSQL com contas de permissão mínima. | Web, Backend e APIs, Infraestrutura e DevOps, Bancos de dados |
+| <img src="assets/images/projects/watchdog.svg" width="40" height="40" alt="" /> | **Monitoramento, failover e backups**<br><sub>[yoshi-watchdog no GitHub](https://github.com/saviodebug/yoshi-watchdog) · parte do código é aberta</sub> | Vigia externo no GitHub Actions, troca automática de servidor com lease e fencing token (biblioteca lease-fencing), recuperação após queda e backups verificados. | Infraestrutura e DevOps, Bots e automação, Bancos de dados |
+| <img src="assets/images/projects/infra.svg" width="40" height="40" alt="" /> | **Infraestrutura com Proxmox e Docker**<br><sub>código-fonte privado</sub> | Proxmox VE com containers LXC por serviço, Docker Compose com imagens fixadas, segredos fora do Git e nenhuma porta aberta para a internet. | Infraestrutura e DevOps |
+
+Também no ecossistema: **[YOSHI Control Studio](https://github.com/saviodebug/Macro-Yoshi)**, aplicação comercial para Windows com macros, perfis e editor Lua. Código fechado; o repositório tem a documentação e as versões oficiais.
+
+Prints, arquitetura e detalhes de cada projeto: <https://saviodebug.github.io/#projetos>.
+
+<!-- projetos:fim -->
 
 ## Como o site é feito
 
-HTML, CSS e JavaScript sem framework e sem etapa de build para as páginas. Cada idioma é uma página única (`index.html` e `en/index.html`); as URLs antigas (`/project/`, `/skills/`, `/contact/`) redirecionam para as seções correspondentes.
+Páginas estáticas, sem framework no navegador. Um script Node gera o HTML das duas línguas a partir de uma fonte única de dados; o JavaScript só acrescenta interação, e a página funciona sem ele.
 
-- `assets/js/main.js`: tema claro/escuro, menu móvel, filtros de projetos e o terminal da página (comandos fixos; a entrada é tratada só como texto).
-- Movimento reduzido: com `prefers-reduced-motion: reduce`, a página não carrega a cena 3D, não roda a abertura do nome, desliga as animações contínuas e a volta automática ao início no fim da página.
-- `assets/js/hero-scene.js`: cena 3D com Three.js. O navegador carrega a versão empacotada, `assets/js/hero-scene.bundle.js`. Sem WebGL, a página usa uma animação em CSS.
-- `assets/vendor/three/`: cópia local do Three.js, usada para gerar o bundle.
-- `assets/fonts/`: DM Mono e Instrument Sans hospedadas localmente.
+```
+src/
+  data/          projects.mjs (projetos PT/EN), profile.mjs (contatos, experiência, stack),
+                 architecture.mjs (diagrama do ecossistema)
+  i18n/          pt.json e en.json: textos da interface, com as mesmas chaves
+  templates/     page.mjs (HTML da página, 404 e redirecionamentos), util.mjs
+  scripts/       main.js (interação), scene.js (cena 3D com Three.js)
+  styles/        CSS em partes; o build junta e minifica
+  images/        originais dos prints (PNG)
+scripts/
+  build.mjs      gera as páginas, o CSS, os bundles, sitemap.xml e robots.txt
+  images.mjs     gera AVIF, WebP e JPEG dos prints em assets/img/
+  readme.mjs     gera a seção de projetos deste README e do README do perfil
+  serve.mjs      servidor local (só 127.0.0.1)
+tests/           node:test: build em dia, i18n, links, dados sensíveis, acessibilidade básica
+```
+
+Arquivos gerados e versionados na raiz (o GitHub Pages publica a raiz da `main`): `index.html`, `en/index.html`, `404.html`, `project/`, `skills/`, `contact/` (redirecionamentos do site antigo), `sitemap.xml`, `robots.txt`, `assets/css/site.css`, `assets/js/main.js`, `assets/js/scene.js` e `assets/img/`. Não edite esses arquivos à mão: mude `src/` e rode o build. O CI falha se a saída versionada não bater com `src/`.
+
+### Decisões
+
+- **Sem framework.** Comparei HTML/CSS/JS puro, Astro, Next.js (export estático), React, Vue, Svelte, Tailwind e outros. Um protótipo em Astro gerou o mesmo HTML e nenhum JavaScript a mais, então não haveria ganho para o visitante; em troca viriam 263 pacotes instalados (contra 24 deste projeto), a exigência de Node 22.23.4 ou mais novo na versão atual do Astro e a troca da publicação para GitHub Actions. O que o Astro daria aqui (componentes, i18n, dados centralizados), o `scripts/build.mjs` resolve em um arquivo, com cinco dependências de desenvolvimento.
+- **Uma fonte de dados.** PT e EN saem de `src/data` e `src/i18n`; os READMEs também. Um teste confere que toda chave existe nas duas línguas.
+- **Cena 3D sob demanda.** O Three.js (r187, pelo npm) fica em `assets/js/scene.js`, carregado só depois da página pronta e só em tela larga com ponteiro fino, memória e CPU suficientes, sem economia de dados e sem "reduzir movimento". Celular e máquina fraca ficam com a arte estática; o botão **3D** no cabeçalho liga ou desliga a cena, e a escolha fica salva no navegador.
+- **Movimento reduzido.** Com `prefers-reduced-motion: reduce`, nada se move sozinho: sem cena 3D (a menos que a pessoa ligue), sem animações de entrada, sem fluxo animado no diagrama.
+- **Prints reais.** Só telas de demonstrações com dados fictícios (versões públicas do painel e do yoshi-tickets, rodando localmente) e de páginas públicas. Recortes não mudam a aparência. Projetos sem print ficam sem imagem.
+- **Privacidade.** Sem endereço IP, host, número de container, provedor interno, telefone ou painel privado. Um teste procura esses padrões nas páginas geradas.
+- **CSP por `<meta>`.** Só scripts do próprio site e o script de tema, liberado por hash.
 
 ## Rodar localmente
 
-Os caminhos começam com `/`, então sirva a pasta pela raiz:
+Node 22 ou mais novo.
 
 ```bash
-python -m http.server 8000
+npm ci --ignore-scripts
+npm run build        # gera o site a partir de src/
+npm run serve        # http://127.0.0.1:4400/
+npm test             # testes
+npm run lint         # Biome (lint e formatação)
+npm run validate:html
 ```
 
-e abra <http://localhost:8000/>.
+Outros comandos:
 
-Para regerar o bundle depois de alterar `hero-scene.js`, foi usado o esbuild 0.27.0. Um comando equivalente (não executado nesta revisão):
+- `npm run images`: regera os prints otimizados depois de trocar um PNG em `src/images/` (as dimensões declaradas em `projects.mjs` são conferidas).
+- `npm run readme`: atualiza a seção de projetos deste README. Com o repositório do perfil ao lado: `node scripts/readme.mjs --perfil ../saviodebug/README.md`.
 
-```bash
-npx esbuild@0.27.0 assets/js/hero-scene.js --bundle --format=esm --minify \
-  --alias:three=./assets/vendor/three/three.module.js \
-  --outfile=assets/js/hero-scene.bundle.js
-```
+## Publicação
 
-Ao trocar o bundle, atualize o parâmetro `?v=` do import em `main.js` para não servir a versão em cache.
+Hoje o GitHub Pages publica a branch `main`, pasta `/` (build legado), com `.nojekyll`. Como a saída do build fica versionada, não é preciso mudar a configuração do Pages.
 
-Em 12/2026 a lista de estações da cena (ids e ícones dos quatro primeiros projetos) foi alterada direto no bundle, com a mesma mudança em `hero-scene.js`, sem regerar o resto do arquivo.
-
-## Verificação
-
-O workflow [`verificar.yml`](.github/workflows/verificar.yml) roda em push na `main` e em pull request, só com permissão de leitura:
-
-- `html-validate` (regras `standard`, configuração em `.htmlvalidate.json`);
-- [`.github/scripts/verificar-links.mjs`](.github/scripts/verificar-links.mjs): confere arquivos e âncoras dos links internos, sem rede;
-- `node --check` nos scripts;
-- `gitleaks` no histórico, com versão e hash fixos.
-
-Para rodar localmente: `npx html-validate@11.29.0 index.html 404.html ./*/index.html en/*/index.html` e `node .github/scripts/verificar-links.mjs .`.
+O workflow [`verificar.yml`](.github/workflows/verificar.yml) roda em push na `main`, em pull request e manualmente, só com permissão de leitura e actions fixadas por SHA: instala as dependências, confere que o build versionado está em dia, roda os testes, o lint, o `html-validate` e o gitleaks. Ele não publica nada.
 
 ## Licenças
 
 - Código do site: MIT, ver [LICENSE](LICENSE).
-- Three.js: MIT, ver [assets/vendor/three/LICENSE](assets/vendor/three/LICENSE).
-- Fontes: SIL Open Font License 1.1, ver os arquivos `*-OFL.txt` em [assets/fonts](assets/fonts).
-- Logos e imagens dos projetos pertencem aos respectivos projetos; a procedência está em [assets/images/projects/sources.json](assets/images/projects/sources.json).
+- Three.js: MIT; o aviso de licença vai no fim de `assets/js/scene.js`.
+- Fontes DM Mono e Instrument Sans: SIL Open Font License 1.1, ver `assets/fonts/*-OFL.txt`.
+- Logos e prints pertencem aos respectivos projetos; a procedência está em [assets/images/projects/sources.json](assets/images/projects/sources.json).
 
 ## Contato
 
