@@ -3,5 +3,5 @@
 Thumbs.db
 .vscode/
 
-# Dependências locais, caso o bundle seja regerado
+# Dependências de desenvolvimento (npm ci)
 node_modules/

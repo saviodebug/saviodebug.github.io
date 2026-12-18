@@ -1,4 +1,13 @@
-# Preserve upstream source and embedded GLSL formatting; review the authored scene separately.
-assets/vendor/** linguist-vendored=true whitespace=-blank-at-eol,-space-before-tab
-assets/js/hero-scene.bundle.js linguist-generated=true whitespace=-blank-at-eol,-space-before-tab
-assets/fonts/*-OFL.txt text eol=lf
+# Fim de linha LF em tudo que é texto (o build compara arquivos byte a byte).
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.avif binary
+*.jpg binary
+*.woff2 binary
+# Saída do build: gerada a partir de src/ (ver README).
+assets/js/*.js linguist-generated=true
+assets/css/site.css linguist-generated=true
+index.html linguist-generated=true
+en/index.html linguist-generated=true
+404.html linguist-generated=true
