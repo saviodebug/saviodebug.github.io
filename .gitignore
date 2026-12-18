@@ -1,1 +1,7 @@
-/README.md
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Dependências locais, caso o bundle seja regerado
+node_modules/

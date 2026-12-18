@@ -1,27 +1,52 @@
-# Savio Junior
+# saviodebug.github.io
 
-Código do meu portfólio pessoal.
+Código do meu portfólio pessoal, publicado em <https://saviodebug.github.io/> pelo GitHub Pages.
 
-Sou Savio Busana Beckhauser Junior, estudante de Ciência da Computação na Univali e estagiário de TI na Elastri Engenharia. Desenvolvo aplicações para Windows, bots para Discord e projetos web.
+Sou Savio Busana Beckhauser Junior, estudante de Ciência da Computação na Univali e estagiário de TI na Elastri Engenharia. O site reúne meus projetos, as tecnologias que uso e meus contatos, em português e em inglês.
 
-[Acesse o portfólio](https://saviodebug.github.io/)
+## Projetos apresentados
 
-## Os projetos
+- [ConfereAí (extensão)](https://github.com/saviodebug/ConfereAi): extensão Manifest V3 com API em Node.js, OCR local e histórico no Supabase. Feita com Carolina Jardim Ribeiro.
+- [ConfereAí (site)](https://confereai-site.vercel.app/): site educativo do projeto, também com Carolina Jardim Ribeiro.
+- [YoshiBot](https://github.com/saviodebug/YoshiBot): bot para Discord em Python com tickets, moderação e avisos do YouTube.
+- [YOSHI Control Studio](https://github.com/saviodebug/Macro-Yoshi): aplicação Windows de código fechado; o repositório tem a documentação e as versões oficiais.
 
-Projetos apresentados no site:
+## Como o site é feito
 
-- **[YOSHI Control Studio](https://github.com/saviodebug/Macro-Yoshi):** aplicação Windows para macros, atalhos e perfis personalizados, com editor Lua e distribuição de atualizações.
-- **[YoshiBot](https://github.com/saviodebug/YoshiBot):** bot para Discord desenvolvido em Python, com atendimento por tickets, moderação e integração com YouTube.
-- **[ConfereAí (extensão)](https://github.com/saviodebug/ConfereAi):** extensão de navegador com uma API para apoiar a análise de sinais de risco em notícias e imagens.
+HTML, CSS e JavaScript sem framework e sem etapa de build para as páginas. Cada idioma é uma página única (`index.html` e `en/index.html`); as URLs antigas (`/project/`, `/skills/`, `/contact/`) redirecionam para as seções correspondentes.
 
-- **[ConfereAí (site)](https://confereai-site.vercel.app/):** site educativo com artigos, critérios e fontes para apoiar a leitura crítica de notícias, desenvolvido com Carolina Jardim Ribeiro em HTML, CSS e JavaScript.
+- `assets/js/main.js`: tema claro/escuro, menu móvel, filtros de projetos e o terminal da página (comandos fixos; a entrada é tratada só como texto).
+- `assets/js/hero-scene.js`: cena 3D com Three.js. O navegador carrega a versão empacotada, `assets/js/hero-scene.bundle.js`. Sem WebGL, a página usa uma animação em CSS.
+- `assets/vendor/three/`: cópia local do Three.js, usada para gerar o bundle.
+- `assets/fonts/`: DM Mono e Instrument Sans hospedadas localmente.
 
-## Sobre este site
+## Rodar localmente
 
-Cada projeto tem uma descrição, as tecnologias utilizadas e links para o código público ou para o site online. A página também apresenta minha formação, experiência em TI e contatos.
+Os caminhos começam com `/`, então sirva a pasta pela raiz:
 
-Está disponível em português e inglês, com navegação em uma única página e temas claro e escuro.
+```bash
+python -m http.server 8000
+```
+
+e abra <http://localhost:8000/>.
+
+Para regerar o bundle depois de alterar `hero-scene.js`, foi usado o esbuild 0.27.0. Um comando equivalente (não executado nesta revisão):
+
+```bash
+npx esbuild@0.27.0 assets/js/hero-scene.js --bundle --format=esm --minify \
+  --alias:three=./assets/vendor/three/three.module.js \
+  --outfile=assets/js/hero-scene.bundle.js
+```
+
+Ao trocar o bundle, atualize o parâmetro `?v=` do import em `main.js` para não servir a versão em cache.
+
+## Licenças
+
+- Código do site: MIT, ver [LICENSE](LICENSE).
+- Three.js: MIT, ver [assets/vendor/three/LICENSE](assets/vendor/three/LICENSE).
+- Fontes: SIL Open Font License 1.1, ver os arquivos `*-OFL.txt` em [assets/fonts](assets/fonts).
+- Logos e imagens dos projetos pertencem aos respectivos projetos; a procedência está em [assets/images/projects/sources.json](assets/images/projects/sources.json).
 
 ## Contato
 
-[GitHub](https://github.com/saviodebug) · [LinkedIn](https://www.linkedin.com/in/saviojunior/) · [Email](mailto:busanasavio@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/saviojunior/) · [busanasavio@gmail.com](mailto:busanasavio@gmail.com)
