@@ -1,0 +1,139 @@
+/* Diagrama do ecossistema: SVG gerado no build, cenários trocados pelo main.js. */
+.architecture {
+  padding: clamp(80px, 10vw, 140px) 0;
+}
+.arch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr);
+  grid-template-areas:
+    "controls controls"
+    "figure caption";
+  gap: 24px;
+  align-items: start;
+}
+.arch-controls {
+  grid-area: controls;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  width: fit-content;
+  border-radius: 26px;
+  border: 1px solid var(--line);
+  background: var(--panel-strong);
+}
+.arch-figure {
+  grid-area: figure;
+  overflow-x: auto;
+  padding: 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.arch-svg {
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  overflow: visible;
+}
+.arch-caption {
+  grid-area: caption;
+  padding: 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.arch-steps {
+  display: grid;
+  gap: 14px;
+  counter-reset: step;
+  font-size: 15px;
+}
+.arch-steps li {
+  position: relative;
+  padding-left: 36px;
+  color: var(--muted);
+}
+.arch-steps li::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font: 12px var(--mono);
+  color: var(--accent);
+}
+.arch-svg .zone rect {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-dasharray: 4 6;
+}
+.arch-svg .zone text {
+  fill: var(--muted);
+  font: 13px var(--mono);
+}
+.arch-svg .edge {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 2;
+  transition:
+    opacity 0.4s,
+    stroke 0.4s;
+}
+.arch-svg .edge.on {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 9;
+}
+.arch-svg.has-scenario .edge:not(.on) {
+  opacity: 0.18;
+}
+.arch-svg .node rect {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  transition:
+    stroke 0.3s,
+    opacity 0.3s;
+}
+.arch-svg a.node:hover rect,
+.arch-svg a.node:focus-visible rect {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.arch-svg a.node:focus-visible {
+  outline: none;
+}
+.arch-svg .node-label {
+  fill: var(--text);
+  font: 500 17px var(--font);
+  text-anchor: middle;
+}
+.arch-svg .node-sub {
+  fill: var(--muted);
+  font: 12px var(--mono);
+  text-anchor: middle;
+}
+.arch-svg .node-down {
+  display: none;
+  fill: var(--danger);
+  font: 12px var(--mono);
+  text-anchor: middle;
+}
+.arch-svg .node.is-down rect {
+  stroke: var(--danger);
+  stroke-dasharray: 5 5;
+  opacity: 0.6;
+}
+.arch-svg .node.is-down .node-down {
+  display: block;
+}
+@media (max-width: 960px) {
+  .arch-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "controls"
+      "caption"
+      "figure";
+  }
+}
