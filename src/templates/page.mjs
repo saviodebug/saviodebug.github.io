@@ -1,6 +1,6 @@
 // Página principal (uma por idioma). Recebe dados e textos; devolve HTML pronto.
 import { edges, nodes, scenarios } from '../data/architecture.mjs';
-import { contacts, experience, site, stackGroups, studying } from '../data/profile.mjs';
+import { contacts, cubeFaces, experience, site, stackGroups, studying } from '../data/profile.mjs';
 import { areas, ecosystems, projects } from '../data/projects.mjs';
 import { ARROW, esc, extLink, GITHUB_ICON, html, pick, picture, shotWidths } from './util.mjs';
 
@@ -224,7 +224,7 @@ function projectsSection({ lang, t }) {
     .join('');
   return html([
     '<section class="projects" id="projetos" aria-labelledby="projects-title"><div class="wrap">',
-    `<div class="section-heading"><p class="eyebrow">${esc(t('projects.eyebrow'))}</p><h2 id="projects-title">${esc(t('projects.title'))}</h2><p class="section-intro">${esc(t('projects.intro'))}</p></div>`,
+    `<div class="section-heading"><p class="eyebrow">${esc(t('projects.eyebrow'))}</p><h2 id="projects-title"><span class="line">${esc(t('projects.title'))}</span></h2><p class="section-intro">${esc(t('projects.intro'))}</p></div>`,
     `<div class="project-toolbar" hidden><div class="area-filters" role="group" aria-label="${esc(t('projects.filterLabel'))}">${filters}</div><p class="project-count mono" role="status" aria-live="polite" data-one="${esc(t('projects.countOne'))}" data-many="${esc(t('projects.countMany'))}" data-empty="${esc(t('projects.empty'))}"></p></div>`,
     blocks.join(''),
     '</div></section>',
@@ -258,7 +258,7 @@ function architectureSection({ lang, t }) {
     .join('');
   return html([
     '<section class="architecture" id="arquitetura" aria-labelledby="arch-title"><div class="wrap">',
-    `<div class="section-heading"><p class="eyebrow">${esc(t('arch.eyebrow'))}</p><h2 id="arch-title">${esc(t('arch.title'))}</h2><p class="section-intro">${esc(t('arch.intro'))}</p></div>`,
+    `<div class="section-heading"><p class="eyebrow">${esc(t('arch.eyebrow'))}</p><h2 id="arch-title"><span class="line">${esc(t('arch.title'))}</span></h2><p class="section-intro">${esc(t('arch.intro'))}</p></div>`,
     '<div class="arch-layout">',
     `<div class="arch-controls" role="group" aria-label="${esc(t('arch.scenarios'))}" hidden>${buttons}</div>`,
     `<div class="arch-figure" role="region" aria-label="${esc(t('arch.diagramLabel'))}" tabindex="0"><svg class="arch-svg" viewBox="0 0 1000 600" role="img" aria-labelledby="arch-svg-title" data-scenario="normal"><title id="arch-svg-title">${esc(t('arch.diagramLabel'))}</title>${homeBox}<g class="edges">${edgeSvg}</g><g class="nodes">${nodeSvg}</g></svg></div>`,
@@ -281,10 +281,21 @@ function stackSection({ lang, t }) {
     .join('');
   return html([
     '<section class="stack" id="stack" aria-labelledby="stack-title"><div class="wrap">',
-    `<div class="section-heading"><p class="eyebrow">${esc(t('stack.eyebrow'))}</p><h2 id="stack-title">${esc(t('stack.title'))}</h2><p class="section-intro">${esc(t('stack.intro'))}</p></div>`,
+    `<div class="section-heading"><p class="eyebrow">${esc(t('stack.eyebrow'))}</p><h2 id="stack-title"><span class="line">${esc(t('stack.title'))}</span></h2><p class="section-intro">${esc(t('stack.intro'))}</p></div>`,
+    cube(t),
+    `<script type="application/json" id="cube-data">${JSON.stringify(cubeFaces).replace(/</g, '\\u003c')}</script>`,
     `<div class="stack-grid">${groups}<article class="stack-group stack-studying"><h3>${esc(t('stack.studying'))}</h3><p>${esc(t('stack.studyingNote'))}</p><ul class="tags">${studying.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></article></div>`,
     '</div></section>',
   ]);
+}
+
+// Cubo de tecnologias em CSS: aparece só quando a cena 3D não roda (sem WebGL ou "reduzir
+// movimento"); com a cena ligada, o mesmo cubo existe dentro dela.
+function cube(t) {
+  const faces = cubeFaces
+    .map((f, i) => `<span class="cube-face face-${i}"><span class="cube-face-symbol">${esc(f.symbol)}</span><span>${esc(f.name)}</span></span>`)
+    .join('');
+  return `<div class="stack-universe"><div class="cube-orbit orbit-a" aria-hidden="true"></div><div class="cube-orbit orbit-b" aria-hidden="true"></div><div class="cube-rotor"><div class="stack-cube" tabindex="0" role="group" aria-label="${esc(t('stack.cubeLabel'))}">${faces}</div></div><p class="cube-hint mono">${esc(t('stack.cubeHint'))}</p></div>`;
 }
 
 function terminalSection({ lang, t }) {
@@ -327,7 +338,7 @@ function aboutSection({ lang, t }) {
   const linkedin = contacts.links.find((l) => l.id === 'linkedin');
   return html([
     '<section class="about" id="sobre" aria-labelledby="about-title"><div class="wrap">',
-    `<div class="section-heading"><p class="eyebrow">${esc(t('about.eyebrow'))}</p><h2 id="about-title">${esc(t('about.title'))}</h2></div>`,
+    `<div class="section-heading"><p class="eyebrow">${esc(t('about.eyebrow'))}</p><h2 id="about-title"><span class="line">${esc(t('about.title'))}</span></h2></div>`,
     '<div class="about-grid">',
     `<div class="about-portrait"><img src="/assets/images/junin.webp" srcset="/assets/images/junin-mobile.webp 720w, /assets/images/junin.webp 1000w" sizes="(max-width: 700px) 92vw, 38vw" alt="${esc(t('about.photoAlt'))}" width="640" height="800" loading="lazy" decoding="async"><span class="portrait-mark" aria-hidden="true">sj_</span></div>`,
     `<div class="about-content"><h3>${esc(site.fullName)}</h3><p class="about-intro">${esc(t('about.intro'))}</p><ol class="experience-list">${items}</ol>${extLink(linkedin.href, t('about.linkedin'), t)}</div>`,
@@ -371,6 +382,7 @@ export function renderPage({ lang, t, assets }) {
     `<html lang="${site.locales[lang].lang}" data-theme="dark">`,
     head(ctx),
     '<body>',
+    '<div class="reading-progress" aria-hidden="true"></div>',
     header(ctx),
     world(ctx),
     '<main id="main">',

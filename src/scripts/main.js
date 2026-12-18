@@ -204,7 +204,7 @@ $$('a[href="#inicio"]').forEach((link) =>
 
 // Aparição suave dos blocos (só com movimento liberado; o conteúdo nunca depende dela).
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {
-  const targets = $$('.eco-header, .project-copy, .project-media, .stack-group, .arch-figure, .about-content');
+  const targets = $$('.section-heading, .eco-header, .project-copy, .project-media, .stack-group, .arch-figure, .about-content');
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -339,6 +339,8 @@ function returnToStart() {
     root.style.scrollBehavior = previous;
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     $('#hero-title')?.focus({ preventScroll: true });
+    root.classList.add('intro-pending');
+    playOpening();
     loopCurtain.classList.remove('is-active');
     document.body.classList.remove('world-returning');
   }, 1100);
@@ -401,3 +403,167 @@ if (!reducedMotion.matches) {
     returnToStart();
   });
 }
+
+// Abertura: o nome chega primeiro, grande e no centro, e assenta no lugar; depois vêm o
+// texto, o cabeçalho e o mundo 3D. Rolar, tocar ou teclar entrega o controle na hora.
+function playOpening() {
+  const heading = $('#hero-title');
+  const stage = $('.hero');
+  const done = () => {
+    root.classList.remove('intro-pending', 'intro-running', 'intro-details');
+    root.dataset.intro = 'complete';
+  };
+  if (!root.classList.contains('intro-pending') || scrollY > 16 || !heading?.animate || reducedMotion.matches) {
+    done();
+    return;
+  }
+  const fontsReady = Promise.race([document.fonts?.ready, new Promise((resolve) => setTimeout(resolve, 450))]);
+  fontsReady.then(() => {
+    if (!root.classList.contains('intro-pending')) return;
+    root.classList.remove('intro-pending');
+    root.classList.add('intro-running');
+    root.dataset.intro = 'name';
+    // Mede o texto, não a caixa do título (que ocupa a largura toda).
+    const range = document.createRange();
+    range.selectNodeContents(heading);
+    const target = range.getBoundingClientRect();
+    const box = stage.getBoundingClientRect();
+    const x = innerWidth / 2 - (target.left + target.width / 2);
+    const y = box.top + Math.min(box.height, innerHeight) / 2 - (target.top + target.height / 2);
+    const scale = Math.min(innerWidth < 600 ? 1.15 : 1.45, (innerWidth * 0.86) / target.width, (innerHeight * 0.62) / target.height);
+    const own = heading.getBoundingClientRect();
+    heading.style.transformOrigin = `${target.left + target.width / 2 - own.left}px ${target.top + target.height / 2 - own.top}px`;
+    const animation = heading.animate(
+      [
+        { transform: `translate3d(${x}px, ${y}px, 0) scale(${scale * 0.94})`, opacity: 0, filter: 'blur(14px)', offset: 0, easing: 'ease-out' },
+        { transform: `translate3d(${x}px, ${y}px, 0) scale(${scale})`, opacity: 1, filter: 'blur(0)', offset: 0.3 },
+        { transform: `translate3d(${x}px, ${y}px, 0) scale(${scale})`, opacity: 1, filter: 'blur(0)', offset: 0.45, easing: 'cubic-bezier(.22,1,.36,1)' },
+        { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1, filter: 'blur(0)', offset: 1 },
+      ],
+      { duration: 2300, fill: 'both' },
+    );
+    let finished = false;
+    const details = setTimeout(() => {
+      root.classList.add('intro-details');
+      root.dataset.intro = 'world';
+    }, 1350);
+    const timer = setTimeout(finish, 2700);
+    function finish() {
+      if (finished) return;
+      finished = true;
+      clearTimeout(details);
+      clearTimeout(timer);
+      animation.cancel();
+      heading.style.transformOrigin = '';
+      root.dataset.introPlayed = '1';
+      done();
+      document.dispatchEvent(new Event('portfolio:layout'));
+      removeEventListener('wheel', finish);
+      removeEventListener('touchstart', finish);
+      removeEventListener('scroll', skipOnScroll);
+      removeEventListener('keydown', skipOnKey);
+    }
+    function skipOnScroll() {
+      if (scrollY > 16) finish();
+    }
+    function skipOnKey(event) {
+      if (['ArrowDown', 'PageDown', ' ', 'End', 'Tab', 'Escape'].includes(event.key)) finish();
+    }
+    addEventListener('wheel', finish, { passive: true });
+    addEventListener('touchstart', finish, { passive: true });
+    addEventListener('scroll', skipOnScroll, { passive: true });
+    addEventListener('keydown', skipOnKey);
+  });
+}
+playOpening();
+
+// Barra de leitura: CSS com animation-timeline onde existe; aqui, o mesmo valor por JS.
+const progressBar = $('.reading-progress');
+if (progressBar && !CSS.supports?.('animation-timeline: scroll()')) {
+  let queued = false;
+  const paint = () => {
+    queued = false;
+    const max = root.scrollHeight - innerHeight;
+    progressBar.style.setProperty('--progress', String(max > 0 ? Math.min(1, scrollY / max) : 0));
+  };
+  addEventListener(
+    'scroll',
+    () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(paint);
+      }
+    },
+    { passive: true },
+  );
+  paint();
+}
+
+// Cubo de tecnologias em CSS (só aparece sem a cena 3D): cursor e setas giram.
+const cssCube = $('.stack-cube');
+const cubeStage = $('.stack-universe');
+if (cssCube && cubeStage) {
+  let cubeX = 0;
+  let cubeY = 0;
+  const apply = () => {
+    cssCube.style.setProperty('--cube-x', `${cubeX}deg`);
+    cssCube.style.setProperty('--cube-y', `${cubeY}deg`);
+  };
+  cubeStage.addEventListener(
+    'pointermove',
+    (event) => {
+      if (event.pointerType === 'touch') return;
+      const rect = cubeStage.getBoundingClientRect();
+      cubeX = ((event.clientY - rect.top) / rect.height - 0.5) * -24;
+      cubeY = ((event.clientX - rect.left) / rect.width - 0.5) * 40;
+      apply();
+    },
+    { passive: true },
+  );
+  cssCube.addEventListener('keydown', (event) => {
+    const step = { ArrowLeft: [0, -20], ArrowRight: [0, 20], ArrowUp: [-15, 0], ArrowDown: [15, 0] }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    cubeX += step[0];
+    cubeY += step[1];
+    apply();
+  });
+}
+
+// Microinterações de cursor: brilho que segue o mouse nos cartões, botões que puxam
+// levemente para o cursor e, na cena 3D, a estação do projeto em foco se destaca.
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+if (finePointer.matches && !reducedMotion.matches) {
+  document.addEventListener(
+    'pointermove',
+    (event) => {
+      const card = event.target.closest?.('.project-copy, .stack-group, .eco-header, .mini-card, .about-content, .contact-grid');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+    },
+    { passive: true },
+  );
+  $$('.button-primary, .button-quiet').forEach((button) => {
+    button.addEventListener('pointermove', (event) => {
+      const rect = button.getBoundingClientRect();
+      const dx = (event.clientX - rect.left - rect.width / 2) / rect.width;
+      const dy = (event.clientY - rect.top - rect.height / 2) / rect.height;
+      button.style.transform = `translate(${dx * 8}px, ${dy * 6}px)`;
+    });
+    button.addEventListener('pointerleave', () => {
+      button.style.transform = '';
+    });
+  });
+}
+$$('[data-station]').forEach((project) => {
+  const focus = (on) => {
+    project.classList.toggle('is-focused', on);
+    document.dispatchEvent(new CustomEvent('portfolio:focus', { detail: { id: project.id, on } }));
+  };
+  project.addEventListener('pointerenter', () => focus(true));
+  project.addEventListener('pointerleave', () => focus(false));
+  project.addEventListener('focusin', () => focus(true));
+  project.addEventListener('focusout', (event) => !project.contains(event.relatedTarget) && focus(false));
+});

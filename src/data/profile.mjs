@@ -25,6 +25,16 @@ export const experience = [
   { period: { pt: 'Graduação em andamento', en: 'In progress' }, org: 'UNIVALI', role: { pt: 'Ciência da Computação', en: 'Computer Science (BSc)' } },
 ];
 
+// Faces do cubo de tecnologias (cena 3D e cubo CSS sem WebGL). Só itens que estão na stack abaixo.
+export const cubeFaces = [
+  { symbol: 'Py', name: 'Python' },
+  { symbol: 'js', name: 'Node.js' },
+  { symbol: '{ }', name: 'JavaScript' },
+  { symbol: 'SQL', name: 'PostgreSQL' },
+  { symbol: '~$', name: 'Linux' },
+  { symbol: '</>', name: 'HTML' },
+];
+
 // Tecnologias agrupadas por área. "usedIn" é calculado no build a partir de projects.mjs,
 // então só aparece aqui o que algum projeto usa de fato.
 export const stackGroups = [

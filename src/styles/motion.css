@@ -135,3 +135,121 @@ body.world-returning main {
     display: none;
   }
 }
+
+/* Abertura: o nome chega primeiro, no centro, e assenta no lugar; o resto do herói e o
+   mundo 3D vêm depois. Rolar, tocar ou teclar pula direto para o fim. Se o main.js não
+   rodar, a animação "intro-failsafe" mostra tudo depois de 4 s. */
+html.intro-pending:has(.hero) :is(.site-header, .rail, .world, .hero .eyebrow, .hero-text, .scroll-hint),
+html.intro-running :is(.site-header, .rail, .world, .hero .eyebrow, .hero-text, .scroll-hint) {
+  opacity: 0;
+  pointer-events: none;
+}
+html.intro-pending:has(.hero) .hero h1 {
+  opacity: 0;
+}
+html.intro-pending:has(.hero) :is(.site-header, .rail, .world, .hero .eyebrow, .hero-text, .scroll-hint, .hero h1) {
+  animation: intro-failsafe 0.01s 4s forwards;
+}
+@keyframes intro-failsafe {
+  to {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+html.intro-running .hero h1 {
+  animation: none;
+  will-change: transform;
+}
+html.intro-running :is(.site-header, .rail, .hero .eyebrow, .hero-text, .scroll-hint) {
+  translate: 0 18px;
+  transition:
+    opacity 0.7s var(--ease),
+    translate 0.7s var(--ease);
+}
+html.intro-running .world {
+  transition: opacity 1.2s var(--ease);
+}
+html.intro-details :is(.site-header, .rail, .world, .hero .eyebrow, .hero-text, .scroll-hint) {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+html.intro-details .world {
+  pointer-events: none;
+}
+html.intro-details .hero .eyebrow {
+  transition-delay: 0.08s;
+}
+html.intro-details .hero-text {
+  transition-delay: 0.18s;
+}
+html.intro-details .scroll-hint {
+  transition-delay: 0.3s;
+}
+html.intro-running .hero-text,
+html.intro-running .hero-actions,
+html[data-intro-played] :is(.hero h1, .hero-text, .hero-actions) {
+  animation: none;
+}
+
+/* Barra de leitura: mostra quanto da viagem já foi percorrida. */
+.reading-progress {
+  position: fixed;
+  top: calc(var(--header-top) + var(--header-h) + 6px);
+  left: calc(var(--gutter) + 28px);
+  right: calc(var(--gutter) + 28px);
+  max-width: calc(1480px - 56px);
+  margin-inline: auto;
+  height: 2px;
+  z-index: 41;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .reading-progress {
+    animation: reading linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes reading {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Cartões: um brilho acompanha o cursor (só mouse; quem pede menos movimento não vê). */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.project-copy, .stack-group, .eco-header, .mini-card, .about-content, .contact-grid) {
+    background-image: radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), rgb(140 174 255 / 0.1), transparent 60%);
+  }
+  .project.is-focused .project-copy {
+    border-color: var(--line-strong);
+  }
+  .button-primary,
+  .button-quiet {
+    transition:
+      transform 0.35s var(--ease),
+      background-color 0.25s,
+      border-color 0.25s;
+  }
+}
+
+/* Títulos de seção sobem por trás de uma máscara quando entram na tela. */
+@media (prefers-reduced-motion: no-preference) {
+  .section-heading h2 {
+    clip-path: inset(0 0 -0.2em 0);
+  }
+  .section-heading h2 .line {
+    display: inline-block;
+    transition: translate 0.9s var(--ease);
+  }
+  .section-heading.reveal:not(.is-visible) h2 .line {
+    translate: 0 105%;
+  }
+}
