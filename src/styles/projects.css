@@ -297,12 +297,6 @@
   content: "/ ";
   color: var(--accent);
 }
-.shots-pending {
-  max-width: 340px;
-  text-align: center;
-  font-size: 13px;
-  color: var(--muted);
-}
 /* Com a cena 3D ligada, a estação do projeto aparece no lugar da arte estática. */
 body.scene-on .project-art {
   border-color: transparent;

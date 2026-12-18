@@ -30,7 +30,6 @@
     "themeLight": "Claro",
     "toLight": "Ativar tema claro",
     "toDark": "Ativar tema escuro",
-    "scene": "3D",
     "sceneOn": "Desligar cena 3D",
     "sceneOff": "Ligar cena 3D"
   },
@@ -66,7 +65,6 @@
     "public": "código aberto",
     "shotsLabel": "Capturas de tela",
     "openImage": "Abrir imagem em tamanho real",
-    "pendingShots": "Sem prints por enquanto",
     "partOf": "Parte do",
     "alsoTitle": "Também no ecossistema"
   },
@@ -117,6 +115,7 @@
   "footer": {
     "rights": "© 2026 Savio Busana Beckhauser Junior",
     "top": "Voltar ao início",
+    "loop": "Role mais uma vez para voltar ao início.",
     "source": "Código do site"
   },
   "notFound": {
