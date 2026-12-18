@@ -245,7 +245,7 @@ function edgePath(edge) {
 function architectureSection({ lang, t }) {
   const edgeSvg = edges.map((e) => `<path class="edge" id="edge-${e.id}" data-scenarios="${e.scenarios.join(' ')}" d="${edgePath(e)}"/>`).join('');
   const bot = nodes.find((n) => n.id === 'bot');
-  const homeBox = `<g class="zone"><rect x="${bot.x - bot.w / 2 - 22}" y="${bot.y - 58}" width="${bot.w + 44}" height="108" rx="18"/><text x="${bot.x - bot.w / 2 - 10}" y="${bot.y - 40}">${esc(t('arch.home'))} · Proxmox</text></g>`;
+  const homeBox = `<g class="zone"><rect x="${bot.x - bot.w / 2 - 22}" y="${bot.y - 58}" width="${bot.w + 44}" height="108" rx="18"/><text x="${bot.x + bot.w / 2 + 12}" y="${bot.y - 40}" text-anchor="end">${esc(t('arch.home'))} · Proxmox</text></g>`;
   const nodeSvg = nodes
     .map((n) => {
       const body = `<rect x="${n.x - n.w / 2}" y="${n.y - 30}" width="${n.w}" height="60" rx="14"/><text class="node-label" x="${n.x}" y="${n.y - 4}">${esc(pick(n.label, lang))}</text><text class="node-sub" x="${n.x}" y="${n.y + 16}">${esc(pick(n.sub, lang))}</text><text class="node-down" x="${n.x}" y="${n.y + 48}">${esc(t('arch.down'))}</text>`;

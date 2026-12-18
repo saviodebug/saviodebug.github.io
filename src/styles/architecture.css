@@ -32,7 +32,7 @@
 }
 .arch-svg {
   width: 100%;
-  min-width: 720px;
+  min-width: 640px;
   height: auto;
   overflow: visible;
 }
