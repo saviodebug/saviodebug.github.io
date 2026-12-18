@@ -1,4 +1,6 @@
 const english = document.documentElement.lang === 'en';
+// Visitors who ask for less motion get the static artwork, no opening animation and no scroll loop.
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const words = (pt, en) => english ? en : pt;
 const menuButton = document.querySelector('.menu-toggle');
 const menu = document.querySelector('.mobile-nav');
@@ -63,6 +65,11 @@ let sceneController = null;
 let sceneLoading = false;
 async function loadScene() {
   if (!host || sceneController || sceneLoading) return;
+  if (reducedMotion) {
+    host.dataset.state = 'fallback';
+    document.body.classList.add('world-fallback');
+    return;
+  }
   sceneLoading = true;
   try {
     const { mountScene } = await import('./hero-scene.bundle.js?v=six-projects-v1');
@@ -372,7 +379,7 @@ addEventListener('scroll', () => {
   else if (!bottomSince) bottomSince = performance.now();
 }, { passive: true });
 addEventListener('wheel', event => {
-  if (event.ctrlKey || event.target.closest?.('input, textarea, .terminal-output') || !atEnd() || loopBusy) return;
+  if (reducedMotion || event.ctrlKey || event.target.closest?.('input, textarea, .terminal-output') || !atEnd() || loopBusy) return;
   if (event.deltaY <= 0) { loopDistance = 0; return; }
   if (!bottomSince) { bottomSince = performance.now(); return; }
   if (performance.now() - bottomSince < 650) return;
@@ -380,14 +387,18 @@ addEventListener('wheel', event => {
   if (loopDistance > 160) returnThroughPortal();
 }, { passive: true });
 addEventListener('touchstart', event => {
-  touchOrigin = atEnd() ? event.touches[0].clientY : null;
+  touchOrigin = !reducedMotion && atEnd() ? event.touches[0].clientY : null;
 }, { passive: true });
 addEventListener('touchend', event => {
   if (touchOrigin !== null && touchOrigin - event.changedTouches[0].clientY > 80 && atEnd()) returnThroughPortal();
   touchOrigin = null;
 }, { passive: true });
 document.querySelectorAll('.footer-line a[href="#inicio"]').forEach(link => {
-  link.addEventListener('click', event => { event.preventDefault(); returnThroughPortal(); });
+  link.addEventListener('click', event => {
+    if (reducedMotion) return;
+    event.preventDefault();
+    returnThroughPortal();
+  });
 });
 
 const worldRail = document.createElement('nav');

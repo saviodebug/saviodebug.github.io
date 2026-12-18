@@ -143,3 +143,9 @@ body.world-ready .hero-coordinate{display:none}
 .archive-list p{color:var(--muted);margin:0 0 16px;font-size:14px;line-height:1.55}
 .archive-list .text-link{font-size:12px}
 
+/* Menos movimento: sem cena 3D (main.js), sem abertura, sem loop no fim e sem animações contínuas. */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .loop-hint{display:none}
+}
