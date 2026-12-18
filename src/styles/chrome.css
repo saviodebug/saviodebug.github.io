@@ -279,8 +279,14 @@ main,
     padding-left: 16px;
     gap: 8px;
   }
+  /* Some da tela, mas continua sendo o nome do link para leitores de tela. */
   .brand-label {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .header-actions {
     gap: 6px;
