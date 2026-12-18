@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saviodebug.github.io/sitemap.xml

@@ -1,1 +1,7 @@
-/README.md
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Dependências de desenvolvimento (npm ci)
+node_modules/

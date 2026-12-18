@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "title": "Savio Junior | Software development, infrastructure and IT",
+    "description": "Portfolio of Savio Busana Beckhauser Junior, Computer Science student at UNIVALI and IT intern at Elastri Engenharia. Projects in Python and JavaScript, APIs, databases, Docker and Proxmox.",
+    "ogLocale": "en_US",
+    "ogImageAlt": "Savio Junior: software development, infrastructure and IT projects",
+    "jobTitle": "IT intern"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "home": "Savio Junior, home",
+    "mainNav": "Main",
+    "mobileNav": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "github": "My GitHub",
+    "chapters": "Page sections",
+    "newTab": "opens in a new tab"
+  },
+  "nav": {
+    "projects": "Projects",
+    "architecture": "Architecture",
+    "stack": "Stack",
+    "about": "Background",
+    "contact": "Contact"
+  },
+  "header": {
+    "themeDark": "Dark",
+    "themeLight": "Light",
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme",
+    "scene": "3D",
+    "sceneOn": "Turn off 3D scene",
+    "sceneOff": "Turn on 3D scene"
+  },
+  "hero": {
+    "kicker": "Software, infrastructure and IT",
+    "lead": "Computer Science student at UNIVALI and IT intern at Elastri Engenharia.",
+    "detail": "Hands-on experience with software development, infrastructure and server administration: Python and JavaScript, APIs, databases, Docker and Proxmox.",
+    "ctaProjects": "See projects",
+    "ctaContact": "Get in touch",
+    "scroll": "Scroll to see the projects",
+    "sceneLabel": "Decorative 3D scene: a core and one station per project"
+  },
+  "projects": {
+    "eyebrow": "01 / Projects",
+    "title": "Projects.",
+    "intro": "Grouped by system: each block is a whole project with the parts that make it up. Projects with private source code are marked.",
+    "filterLabel": "Filter by area",
+    "all": "All areas",
+    "countOne": "1 part in this area",
+    "countMany": "{n} parts in this area",
+    "empty": "No projects in this area.",
+    "status": "Status",
+    "problem": "Problem",
+    "features": "What it does",
+    "tech": "Technologies",
+    "role": "My role",
+    "challenges": "Technical challenges",
+    "demo": "Demo",
+    "details": "How it works",
+    "private": "private source code",
+    "closed": "closed source",
+    "partial": "partly open source",
+    "public": "open source",
+    "shotsLabel": "Screenshots",
+    "openImage": "Open full-size image",
+    "pendingShots": "No screenshots yet",
+    "partOf": "Part of",
+    "alsoTitle": "Also in the ecosystem"
+  },
+  "arch": {
+    "eyebrow": "02 / Architecture",
+    "title": "How the ecosystem fits together.",
+    "intro": "A simplified diagram of the YOSHI ecosystem, without addresses or machine names. Pick a scenario to follow the data.",
+    "scenarios": "Scenarios",
+    "down": "offline",
+    "home": "home",
+    "diagramLabel": "Architecture diagram of the YOSHI ecosystem"
+  },
+  "stack": {
+    "eyebrow": "03 / Stack",
+    "title": "Technologies.",
+    "intro": "What I use in the projects above. Each item shows where it appears; no levels or ratings.",
+    "usedIn": "Used in",
+    "studying": "Studying",
+    "studyingNote": "Languages I am studying outside these projects."
+  },
+  "terminal": {
+    "eyebrow": "~/savio",
+    "title": "Prefer a terminal?",
+    "intro": "Browse the portfolio with a few commands. Start with help.",
+    "inputLabel": "Terminal command",
+    "run": "Run command",
+    "log": "Terminal output",
+    "welcome": "projects, technologies and experience.",
+    "hint": "Type help or pick a command below.",
+    "noscript": "See the projects"
+  },
+  "about": {
+    "eyebrow": "04 / Background",
+    "title": "About me.",
+    "intro": "I study Computer Science at UNIVALI and work as an IT intern at Elastri Engenharia. Outside work, I build and run the projects on this page: bots, APIs, browser tools and the home server they run on.",
+    "photoAlt": "Photo of Savio Busana Beckhauser Junior",
+    "linkedin": "Connect on LinkedIn"
+  },
+  "contact": {
+    "eyebrow": "05 / Contact",
+    "title": "Get in touch.",
+    "intro": "By email or through the profiles below.",
+    "mailLabel": "Send an email to Savio",
+    "copy": "Copy email",
+    "copied": "Email copied.",
+    "copyFail": "Copy the address above."
+  },
+  "footer": {
+    "rights": "© 2026 Savio Busana Beckhauser Junior",
+    "top": "Back to top",
+    "source": "Site source"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address does not exist. Back to the portfolio:",
+    "link": "Go to the home page"
+  },
+  "js": {
+    "help": "commands: projects, stack, whoami, contact, open <project>, clear",
+    "notFound": "Command not found. Type help.",
+    "opened": "Project opened on the page.",
+    "studying": "Studying",
+    "whoamiRole": "IT intern at Elastri Engenharia.",
+    "whoamiPrev": "Before: IT internship at Colégio Jardim Anchieta.",
+    "whoamiStudy": "Computer Science at UNIVALI, in progress.",
+    "sceneUnavailable": "3D scene unavailable in this browser; static artwork kept."
+  }
+}

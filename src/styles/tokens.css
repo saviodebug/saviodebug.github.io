@@ -1,0 +1,42 @@
+/* Cores e medidas. Mesma paleta do site anterior (azul-marinho, azul e lilás). */
+:root {
+  color-scheme: dark;
+  --bg: #050913;
+  --surface: #0b1425;
+  --panel: rgb(8 16 32 / 0.9);
+  --panel-strong: rgb(10 19 38 / 0.96);
+  --text: #edf2ff;
+  --muted: #a9b7d2;
+  --accent: #8caeff;
+  --accent-2: #a58bff;
+  --accent-ink: #07122b;
+  --line: rgb(141 169 226 / 0.2);
+  --line-strong: rgb(141 169 226 / 0.42);
+  --danger: #ff8a8a;
+  --ok: #7fd9b0;
+  --shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+  --font: "Instrument Sans", "Segoe UI", Arial, sans-serif;
+  --mono: "DM Mono", ui-monospace, Consolas, monospace;
+  --gutter: clamp(20px, 5vw, 80px);
+  --header-top: 18px;
+  --header-h: 62px;
+  --radius: 24px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #e5eaf4;
+  --surface: #eff3fb;
+  --panel: rgb(239 244 253 / 0.92);
+  --panel-strong: rgb(244 247 254 / 0.97);
+  --text: #142039;
+  --muted: #44587a;
+  --accent: #2f55bd;
+  --accent-2: #6646c9;
+  --accent-ink: #ffffff;
+  --line: rgb(41 77 131 / 0.2);
+  --line-strong: rgb(41 77 131 / 0.42);
+  --danger: #b4232a;
+  --ok: #1c7a52;
+  --shadow: 0 24px 60px rgb(31 52 96 / 0.18);
+}
