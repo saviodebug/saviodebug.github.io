@@ -36,7 +36,6 @@
  * @property {Text} [demo]
  * @property {{ label: Text, href: string, kind: 'github'|'site'|'docs'|'community', main?: boolean }[]} links  main: o repositório é o próprio projeto
  * @property {Shot[]} shots
- * @property {Text} [shotsPending]
  * @property {{ shape: string, icon: string }} [station]
  * @property {boolean} [secondary]
  * @property {string} [readme]  resumo de uma linha para os READMEs (português)
@@ -150,10 +149,6 @@ export const projects = [
       { kind: 'community', href: 'https://discord.gg/2AHxXhb8Sh', label: { pt: 'Comunidade no Discord', en: 'Discord community' } },
     ],
     shots: [],
-    shotsPending: {
-      pt: 'Prints do bot em preparação, com dados fictícios.',
-      en: 'Screenshots of the bot are being prepared with fictitious data.',
-    },
     station: { shape: 'octahedron', icon: 'yoshi-community.webp' },
     readme:
       'Bot de Discord em Python: atendimento de tickets com IA, assistente da equipe, moderação, logs e troca automática de servidor. v1 aberta; versão atual privada.',

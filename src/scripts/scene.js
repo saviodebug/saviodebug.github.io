@@ -57,6 +57,7 @@ export function mountScene(host, { reducedMotion = false } = {}) {
   let pointerY = 0;
   let route = [];
   let progress = scrollY;
+  let returning = null;
   let particleShape = 0;
   let frameAverage = 16.67;
   let resolutionCheck = 0;
@@ -308,7 +309,12 @@ export function mountScene(host, { reducedMotion = false } = {}) {
     last = now;
     elapsed += dt * motion;
     const damp = 1 - Math.exp(-8 * dt);
-    progress += (scrollY - progress) * (motion ? damp : 1);
+    if (returning) {
+      // Volta da viagem: a câmera refaz o caminho até o início em vez de saltar.
+      const k = MathUtils.smoothstep(now - returning.start, 0, 1300);
+      progress = returning.from * (1 - k);
+      if (k === 1 && scrollY < 16) returning = null;
+    } else progress += (scrollY - progress) * (motion ? damp : 1);
     let a = route[0];
     let b = a;
     let t = 0;
@@ -415,12 +421,16 @@ export function mountScene(host, { reducedMotion = false } = {}) {
   layoutObserver.observe(document.querySelector('main'));
   document.addEventListener('portfolio:layout', refreshRoute);
   document.addEventListener('portfolio:theme', theme);
+  document.addEventListener('portfolio:reenter', reenter);
   document.addEventListener('visibilitychange', sync);
   document.fonts?.ready.then(() => !disposed && refreshRoute());
   resize();
   theme();
   sync();
 
+  function reenter() {
+    returning = { start: performance.now(), from: progress };
+  }
   function destroy() {
     if (disposed) return;
     disposed = true;
@@ -430,6 +440,7 @@ export function mountScene(host, { reducedMotion = false } = {}) {
     removeEventListener('resize', resize);
     document.removeEventListener('portfolio:layout', refreshRoute);
     document.removeEventListener('portfolio:theme', theme);
+    document.removeEventListener('portfolio:reenter', reenter);
     document.removeEventListener('visibilitychange', sync);
     morphers.forEach(([link, handler]) => {
       link.removeEventListener('pointerenter', handler);

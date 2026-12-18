@@ -80,7 +80,6 @@ function header({ lang, t }) {
     `<nav class="desktop-nav" aria-label="${esc(t('a11y.mainNav'))}">${nav}</nav>`,
     '<div class="header-actions">',
     `<button class="pill-toggle theme-toggle" type="button" role="switch" aria-checked="true" data-dark="${esc(t('header.themeDark'))}" data-light="${esc(t('header.themeLight'))}" hidden><span class="toggle-dot" aria-hidden="true"></span><span class="sr-only">${lang === 'pt' ? 'Tema ' : 'Theme '}</span><span class="toggle-text">${esc(t('header.themeDark'))}</span></button>`,
-    `<button class="pill-toggle scene-toggle" type="button" role="switch" aria-checked="false" hidden><span class="toggle-dot" aria-hidden="true"></span><span class="sr-only">${lang === 'pt' ? 'Cena ' : 'Scene '}</span><span class="toggle-text">${esc(t('header.scene'))}</span></button>`,
     `<div class="language-switch" role="group" aria-label="${esc(t('a11y.language'))}">${langLinks}</div>`,
     `<a class="header-github" href="https://github.com/saviodebug" target="_blank" rel="noopener noreferrer">${GITHUB_ICON}<span class="sr-only">GitHub (${esc(t('a11y.newTab'))})</span></a>`,
     `<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-open="${esc(t('a11y.openMenu'))}" data-close="${esc(t('a11y.closeMenu'))}"><span class="sr-only">${esc(t('a11y.openMenu'))}</span><span class="bar" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span></button>`,
@@ -157,13 +156,10 @@ function media(project, lang, t) {
   const icon = project.station
     ? `<img src="/assets/images/projects/${project.station.icon}" alt="" width="96" height="96" loading="lazy" decoding="async">`
     : '';
-  const pending = project.shotsPending
-    ? `<p class="shots-pending"><strong>${esc(t('projects.pendingShots'))}.</strong> ${esc(pick(project.shotsPending, lang))}</p>`
-    : '';
   return `<div class="project-media project-art">${icon}<div class="art-tags mono" aria-hidden="true">${project.tech
     .slice(0, 3)
     .map((x) => `<span>${esc(x)}</span>`)
-    .join('')}</div>${pending}</div>`;
+    .join('')}</div></div>`;
 }
 
 function projectArticle(project, lang, t, index) {
@@ -349,6 +345,7 @@ function contactFooter({ t }) {
     `<div><p>${esc(t('contact.intro'))}</p><a class="email-link" href="mailto:${contacts.email}">${contacts.email}</a> <button class="copy-email" type="button" data-email="${contacts.email}" data-copied="${esc(t('contact.copied'))}" data-fail="${esc(t('contact.copyFail'))}" hidden>${esc(t('contact.copy'))}</button><span class="copy-status" role="status" aria-live="polite"></span></div>`,
     `<div class="social-links">${social}</div>`,
     '</div>',
+    `<p class="loop-hint">${esc(t('footer.loop'))} <span aria-hidden="true">↻</span></p>`,
     `<div class="footer-line"><a class="footer-wordmark" href="#inicio">Savio Junior<span>_</span></a><p>${esc(t('footer.rights'))}</p><a class="back-top" href="#inicio">${esc(t('footer.top'))} <span aria-hidden="true">↑</span></a></div>`,
     '</div></footer>',
   ]);

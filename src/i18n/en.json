@@ -30,7 +30,6 @@
     "themeLight": "Light",
     "toLight": "Switch to light theme",
     "toDark": "Switch to dark theme",
-    "scene": "3D",
     "sceneOn": "Turn off 3D scene",
     "sceneOff": "Turn on 3D scene"
   },
@@ -66,7 +65,6 @@
     "public": "open source",
     "shotsLabel": "Screenshots",
     "openImage": "Open full-size image",
-    "pendingShots": "No screenshots yet",
     "partOf": "Part of",
     "alsoTitle": "Also in the ecosystem"
   },
@@ -117,6 +115,7 @@
   "footer": {
     "rights": "© 2026 Savio Busana Beckhauser Junior",
     "top": "Back to top",
+    "loop": "Scroll once more to return to the top.",
     "source": "Site source"
   },
   "notFound": {
