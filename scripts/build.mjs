@@ -45,8 +45,10 @@ put('assets/js/scene.js', sceneJs);
 put('assets/js/main.js', mainJs);
 
 // Tema antes do CSS (evita piscar). Mesmo texto em todas as páginas; o hash entra na CSP.
+// Tema antes do CSS e marca da abertura (o nome chega primeiro). Sem JS ou com "reduzir
+// movimento", não há abertura; o CSS mostra tudo sozinho depois de 4 s se o main.js falhar.
 const themeScript =
-  "document.documentElement.classList.add('js');try{var t=localStorage.getItem('savio-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){}";
+  "var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('savio-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.dataset.theme=t}catch(e){}if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&d.classList.add)d.classList.add('intro-pending')";
 const assets = {
   css: `/assets/css/site.css?v=${hash(css)}`,
   mainJs: `/assets/js/main.js?v=${hash(mainJs)}`,

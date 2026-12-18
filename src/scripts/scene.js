@@ -5,6 +5,7 @@ import {
   BoxGeometry,
   BufferAttribute,
   BufferGeometry,
+  CanvasTexture,
   Color,
   CylinderGeometry,
   DirectionalLight,
@@ -40,6 +41,7 @@ import {
 } from 'three';
 
 const STATION_GAP = 16;
+const BASE_FOV = 43;
 
 export function mountScene(host, { reducedMotion = false } = {}) {
   let renderer;
@@ -63,7 +65,12 @@ export function mountScene(host, { reducedMotion = false } = {}) {
   let resolutionCheck = 0;
 
   const scene = new Scene();
-  const camera = new PerspectiveCamera(43, 1, 0.1, 160);
+  const camera = new PerspectiveCamera(BASE_FOV, 1, 0.1, 160);
+  let fov = BASE_FOV;
+  let lastScroll = scrollY;
+  let speed = 0;
+  let roll = 0;
+  let pointerSeen = 0;
   const darkColor = new Color('#050913');
   const lightColor = new Color('#e5eaf4');
   scene.background = darkColor.clone();
@@ -77,6 +84,8 @@ export function mountScene(host, { reducedMotion = false } = {}) {
   const rim = new DirectionalLight(0x7966ff, 5);
   rim.position.set(8, 3, -8);
   scene.add(hemi, key, rim);
+  // A luz principal segue o cursor (sem luz extra: uma luz a mais encarece todos os shaders).
+  const keyHome = key.position.clone();
 
   // Tudo em estrutura de arame: é a identidade visual do site.
   const metal = new MeshLambertMaterial({ color: 0x506381, wireframe: true });
@@ -201,8 +210,12 @@ export function mountScene(host, { reducedMotion = false } = {}) {
     halo.rotation.x = Math.PI / 2;
     halo.position.y = -2.39;
     group.add(plinth, shape, logo, halo);
-    return { element, group, shape, logo, z };
+    return { element, group, shape, logo, halo, material, z, focus: 0, target: 0, spin: 0 };
   });
+  function focusStation(event) {
+    const station = stations.find((s) => s.element.id === event.detail.id);
+    if (station) station.target = event.detail.on ? 1 : 0;
+  }
 
   // Estrelas, portal (arquitetura e stack) e constelação (contato).
   const lastZ = -STATION_GAP * (stations.length + 1);
@@ -217,7 +230,7 @@ export function mountScene(host, { reducedMotion = false } = {}) {
   const starMaterial = new PointsMaterial({ color: 0x9bafff, size: 0.035, transparent: true, opacity: 0.65 });
   scene.add(new Points(starGeometry, starMaterial));
   const portal = new Mesh(new TorusKnotGeometry(1.7, 0.12, 90, 8, 2, 3), edge);
-  portal.position.set(3, 0, lastZ);
+  portal.position.set(4.2, 0, lastZ);
   scene.add(portal);
   const constellation = new Group();
   constellation.position.set(2, 0, lastZ - 13);
@@ -263,6 +276,62 @@ export function mountScene(host, { reducedMotion = false } = {}) {
   const particles = new Points(particleGeometry, particleMaterial);
   constellation.add(particles);
 
+  // Cubo de tecnologias (o mesmo do cubo CSS): gira sozinho e segue o cursor na seção Stack.
+  const techCube = new Group();
+  techCube.position.set(3.4, 0.4, lastZ - 6.5);
+  scene.add(techCube);
+  const faceData = (() => {
+    try {
+      return JSON.parse(document.getElementById('cube-data')?.textContent || '[]');
+    } catch {
+      return [];
+    }
+  })();
+  const faceTextures = faceData.map((face, i) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 256;
+    canvas.height = 256;
+    const texture = new CanvasTexture(canvas);
+    texture.colorSpace = SRGBColorSpace;
+    const draw = () => {
+      const g = canvas.getContext('2d');
+      g.fillStyle = i % 2 ? '#211943' : '#121d44';
+      g.fillRect(0, 0, 256, 256);
+      g.strokeStyle = 'rgba(159,175,255,.75)';
+      g.lineWidth = 6;
+      g.strokeRect(10, 10, 236, 236);
+      g.fillStyle = '#a9bfff';
+      g.textAlign = 'center';
+      g.font = '500 76px "Instrument Sans", "Segoe UI", sans-serif';
+      g.fillText(face.symbol, 128, 138);
+      g.fillStyle = '#edf2ff';
+      g.font = '24px "DM Mono", Consolas, monospace';
+      g.fillText(face.name, 128, 196);
+      texture.needsUpdate = true;
+    };
+    draw();
+    document.fonts?.ready.then(() => !disposed && draw());
+    textures.add(texture);
+    return texture;
+  });
+  let cubeMesh = null;
+  if (faceTextures.length === 6) {
+    cubeMesh = new Mesh(
+      new BoxGeometry(2.3, 2.3, 2.3),
+      faceTextures.map((map) => new MeshStandardMaterial({ map, metalness: 0.2, roughness: 0.55, emissive: 0x1a2a66, emissiveIntensity: 0.35 })),
+    );
+    cubeMesh.add(new LineSegments(new EdgesGeometry(cubeMesh.geometry), new LineBasicMaterial({ color: 0x9fb4ff })));
+    techCube.add(cubeMesh);
+  }
+  const cubeOrbits = [0, 1].map((i) => {
+    const orbit = new Mesh(new TorusGeometry(2.4 + i * 0.35, 0.018, 6, 96), i ? purple : blue);
+    orbit.rotation.set(1.1 + i * 0.5, i * 0.8, 0.4);
+    techCube.add(orbit);
+    return orbit;
+  });
+  let cubeTurnX = 0;
+  let cubeTurnY = 0;
+
   const lookAt = new Vector3();
   const destination = new Vector3();
   function refreshRoute() {
@@ -276,7 +345,7 @@ export function mountScene(host, { reducedMotion = false } = {}) {
       { scroll: 0, object: core },
       ...stations.filter((s) => !s.element.hidden).map((s) => ({ scroll: offsetOf(s.element.id, 0.3), object: s.group })),
       { scroll: offsetOf('arquitetura', 0.1), object: portal },
-      { scroll: offsetOf('stack', 0.6), object: portal },
+      { scroll: offsetOf('stack', 0.02), object: techCube },
       { scroll: offsetOf('contato', 0.3), object: constellation },
     ];
     route = stops.filter((s) => s.scroll !== null).sort((a, b) => a.scroll - b.scroll);
@@ -326,6 +395,21 @@ export function mountScene(host, { reducedMotion = false } = {}) {
       }
     }
     t = t * t * (3 - 2 * t);
+    // Velocidade da rolagem: rolar rápido abre o campo de visão, estica as estrelas e inclina
+    // a câmera na direção do movimento, como numa viagem. Parado, tudo volta ao normal.
+    const moved = scrollY - lastScroll;
+    lastScroll = scrollY;
+    const instant = dt > 0 ? moved / dt : 0;
+    speed += (instant - speed) * (1 - Math.exp(-6 * dt));
+    const warp = motion ? MathUtils.clamp(Math.abs(speed) / 4200, 0, 1) : 0;
+    const nextFov = BASE_FOV + warp * 9;
+    if (Math.abs(nextFov - fov) > 0.05) {
+      fov = nextFov;
+      camera.fov = fov;
+      camera.updateProjectionMatrix();
+    }
+    starMaterial.size = 0.035 + warp * 0.06;
+    roll += (Math.sign(speed) * warp * 0.05 - roll) * damp;
     destination.lerpVectors(a.object.position, b.object.position, t);
     const narrow = innerWidth < 760;
     const departure = MathUtils.smoothstep(-destination.z, 0, 12);
@@ -335,6 +419,12 @@ export function mountScene(host, { reducedMotion = false } = {}) {
     camera.position.set(destination.x + shift + Math.sin(t * Math.PI) * 0.8 + pointerX * 0.22, destination.y + 1.1 + pointerY * 0.12, destination.z + distance);
     lookAt.set(destination.x + shift, destination.y + lift, destination.z);
     camera.lookAt(lookAt);
+    camera.rotateZ(roll);
+    const pointing = motion && now - pointerSeen < 2500 ? 1 : 0;
+    key.position.set(keyHome.x + pointerX * 9 * pointing, keyHome.y - pointerY * 6 * pointing, keyHome.z);
+    key.target.position.copy(destination);
+    key.target.updateMatrixWorld();
+    rim.intensity += (5 + pointing * 2.5 - rim.intensity) * damp;
 
     const coreScale = 1 - MathUtils.smoothstep(-destination.z, 3, 7);
     core.visible = coreScale > 0.001;
@@ -361,15 +451,41 @@ export function mountScene(host, { reducedMotion = false } = {}) {
       });
     }
     stations.forEach((station, index) => {
+      station.focus += (station.target - station.focus) * damp;
       station.group.visible = !station.element.hidden && station.z <= destination.z + 4 && station.z >= destination.z - 24;
       if (!station.group.visible) return;
-      station.shape.rotation.y = elapsed * (index % 2 ? -0.18 : 0.16);
+      // Projeto em foco no HTML (mouse ou teclado): a peça acelera, cresce um pouco e brilha.
+      station.spin += dt * motion * (index % 2 ? -1 : 1) * (0.17 + station.focus * 0.55);
+      station.shape.rotation.y = station.spin + pointerX * 0.35;
+      station.shape.rotation.x = pointerY * 0.18;
+      station.shape.scale.setScalar(1 + station.focus * 0.1);
+      station.material.emissiveIntensity = 0.08 + station.focus * 0.55;
+      station.halo.scale.setScalar(0.9 + station.focus * 0.12 + Math.sin(elapsed * 2.4) * 0.02 * station.focus);
       station.shape.position.y = Math.sin(elapsed * 0.9 + index) * 0.14;
       station.logo.rotation.y = camera.position.x > station.group.position.x ? 0.18 : -0.18;
     });
-    portal.visible = destination.z < lastZ + 10 && destination.z > lastZ - 8;
+    // Portal, cubo e constelação ficam perto uns dos outros no fim da rota: cada um cresce
+    // quando a câmera chega e encolhe quando ela segue, para não se sobreporem na tela.
+    const near = (z, inner, outer) => 1 - MathUtils.smoothstep(Math.abs(destination.z - z), inner, outer);
+    const portalSize = near(lastZ, 2.5, 6);
+    portal.visible = portalSize > 0.01;
+    portal.scale.setScalar(Math.max(0.001, portalSize));
     portal.rotation.set(elapsed * 0.12, elapsed * 0.18, 0);
-    constellation.visible = destination.z < lastZ - 4;
+    const cubeSize = near(techCube.position.z, 2.5, 6);
+    techCube.visible = cubeSize > 0.01;
+    techCube.scale.setScalar(Math.max(0.001, cubeSize));
+    if (techCube.visible && cubeMesh) {
+      cubeTurnX += (pointerY * 0.5 - cubeTurnX) * damp;
+      cubeTurnY += (pointerX * 0.9 - cubeTurnY) * damp;
+      cubeMesh.rotation.set(-0.3 + cubeTurnX + Math.sin(elapsed * 0.4) * 0.1, elapsed * 0.32 + cubeTurnY, 0);
+      techCube.position.y = 0.4 + Math.sin(elapsed * 0.8) * 0.12;
+      cubeOrbits.forEach((orbit, i) => {
+        orbit.rotation.z = elapsed * (0.2 + i * 0.07) * (i ? -1 : 1);
+      });
+    }
+    const starsSize = MathUtils.smoothstep(-destination.z, -(lastZ - 9), -(lastZ - 12.5));
+    constellation.visible = starsSize > 0.01;
+    constellation.scale.setScalar(Math.max(0.001, starsSize));
     if (constellation.visible) {
       const target = shapes[particleShape];
       for (let i = 0; i < particlePositions.length; i++) particlePositions[i] += (target[i] - particlePositions[i]) * damp;
@@ -387,6 +503,7 @@ export function mountScene(host, { reducedMotion = false } = {}) {
     if (event.pointerType === 'touch' || !motion) return;
     pointerX = (event.clientX / innerWidth) * 2 - 1;
     pointerY = (event.clientY / innerHeight) * 2 - 1;
+    pointerSeen = performance.now();
   }
   function theme() {
     const light = document.documentElement.dataset.theme === 'light';
@@ -422,6 +539,7 @@ export function mountScene(host, { reducedMotion = false } = {}) {
   document.addEventListener('portfolio:layout', refreshRoute);
   document.addEventListener('portfolio:theme', theme);
   document.addEventListener('portfolio:reenter', reenter);
+  document.addEventListener('portfolio:focus', focusStation);
   document.addEventListener('visibilitychange', sync);
   document.fonts?.ready.then(() => !disposed && refreshRoute());
   resize();
@@ -441,6 +559,7 @@ export function mountScene(host, { reducedMotion = false } = {}) {
     document.removeEventListener('portfolio:layout', refreshRoute);
     document.removeEventListener('portfolio:theme', theme);
     document.removeEventListener('portfolio:reenter', reenter);
+    document.removeEventListener('portfolio:focus', focusStation);
     document.removeEventListener('visibilitychange', sync);
     morphers.forEach(([link, handler]) => {
       link.removeEventListener('pointerenter', handler);
@@ -451,7 +570,7 @@ export function mountScene(host, { reducedMotion = false } = {}) {
     const materials = new Set();
     scene.traverse((object) => {
       if (object.geometry) geometries.add(object.geometry);
-      if (object.material) materials.add(object.material);
+      if (object.material) [object.material].flat().forEach((material) => materials.add(material));
     });
     geometries.forEach((geometry) => geometry.dispose());
     materials.forEach((material) => material.dispose());

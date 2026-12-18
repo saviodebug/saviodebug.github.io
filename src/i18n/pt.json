@@ -83,7 +83,9 @@
     "intro": "O que uso nos projetos acima. Cada item mostra onde ele aparece; não há nível nem nota.",
     "usedIn": "Usado em",
     "studying": "Estudando",
-    "studyingNote": "Linguagens que estudo fora dos projetos."
+    "studyingNote": "Linguagens que estudo fora dos projetos.",
+    "cubeLabel": "Cubo de tecnologias. Use as setas para girar.",
+    "cubeHint": "Mova o cursor ou use as setas"
   },
   "terminal": {
     "eyebrow": "~/savio",

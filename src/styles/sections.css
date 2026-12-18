@@ -352,3 +352,133 @@
     align-items: start;
   }
 }
+
+/* Cubo de tecnologias em CSS (sem WebGL ou com "reduzir movimento"). */
+.stack .wrap {
+  position: relative;
+}
+.stack-universe {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(36vw, 440px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+  border: 1px solid var(--line);
+  border-radius: 36px;
+  background: var(--panel);
+  overflow: hidden;
+}
+body.scene-on .stack-universe {
+  display: none;
+}
+.cube-rotor {
+  transform-style: preserve-3d;
+}
+.stack-cube {
+  --s: 150px;
+  width: var(--s);
+  height: var(--s);
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(-18deg + var(--cube-x, 0deg))) rotateY(calc(30deg + var(--cube-y, 0deg)));
+  transition: transform 0.4s var(--ease);
+}
+.stack-cube:focus-visible {
+  outline-offset: 30px;
+}
+.cube-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #9fafff99;
+  border-radius: 22px;
+  background: #121d44;
+  color: #edf2ff;
+  backface-visibility: hidden;
+  font: 12px var(--mono);
+}
+.cube-face-symbol {
+  font: 500 38px var(--font);
+  letter-spacing: -0.06em;
+  color: #a9bfff;
+}
+.face-0 {
+  transform: translateZ(calc(var(--s) / 2));
+}
+.face-1 {
+  transform: rotateY(90deg) translateZ(calc(var(--s) / 2));
+  background: #211943;
+}
+.face-2 {
+  transform: rotateY(180deg) translateZ(calc(var(--s) / 2));
+}
+.face-3 {
+  transform: rotateY(-90deg) translateZ(calc(var(--s) / 2));
+  background: #211943;
+}
+.face-4 {
+  transform: rotateX(90deg) translateZ(calc(var(--s) / 2));
+}
+.face-5 {
+  transform: rotateX(-90deg) translateZ(calc(var(--s) / 2));
+}
+.cube-orbit {
+  position: absolute;
+  width: 84%;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: rotateX(65deg) rotateZ(-25deg);
+}
+.orbit-b {
+  width: 74%;
+  border-color: var(--accent-2);
+  opacity: 0.35;
+  transform: rotateY(65deg) rotateZ(25deg);
+}
+.cube-hint {
+  position: absolute;
+  bottom: 22px;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cube-rotor {
+    animation: cube-world 28s linear infinite;
+  }
+}
+@keyframes cube-world {
+  from {
+    transform: rotateY(0deg) rotateZ(-8deg);
+  }
+  to {
+    transform: rotateY(360deg) rotateZ(-8deg);
+  }
+}
+@media (max-width: 1100px) {
+  .stack-universe {
+    position: relative;
+    width: min(100%, 420px);
+    margin: -24px auto 48px;
+  }
+}
+@media (min-width: 1101px) {
+  .stack .section-heading {
+    max-width: min(900px, calc(100% - min(36vw, 440px) - 40px));
+    min-height: min(36vw, 440px);
+    align-content: center;
+  }
+}
+/* Em telas estreitas a cena 3D fica atrás do texto: abre um espaço para o cubo antes do título. */
+@media (max-width: 1100px) {
+  body.scene-on .stack .wrap {
+    padding-top: 56svh;
+  }
+}
