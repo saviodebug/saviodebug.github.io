@@ -24,8 +24,14 @@ const oldAnchors = {
   'project-homelab': 'project-painel',
   'project-watchdog': 'project-operacao',
 };
-const oldTarget = oldAnchors[location.hash.slice(1)];
-if (oldTarget) history.replaceState(null, '', `#${oldTarget}`);
+function followOldAnchor() {
+  const target = oldAnchors[location.hash.slice(1)];
+  if (!target) return;
+  history.replaceState(null, '', `#${target}`);
+  document.getElementById(target)?.scrollIntoView();
+}
+followOldAnchor();
+addEventListener('hashchange', followOldAnchor);
 
 // Menu móvel.
 const menuButton = $('.menu-toggle');
