@@ -129,10 +129,17 @@ function stopScene() {
   document.body.classList.remove('scene-on');
   syncSceneToggle();
 }
-function whenIdle(callback) {
-  const run = () => ('requestIdleCallback' in window ? requestIdleCallback(callback, { timeout: 2500 }) : setTimeout(callback, 600));
-  if (document.readyState === 'complete') run();
-  else addEventListener('load', run, { once: true });
+// A cena começa no primeiro sinal de uso (mouse, rolagem, teclado ou toque) depois da página
+// pronta: quem só abre e sai não paga o custo do WebGL, e o conteúdo aparece antes.
+function whenEngaged(callback) {
+  const events = ['pointermove', 'pointerdown', 'wheel', 'scroll', 'keydown', 'touchstart'];
+  const start = () => {
+    events.forEach((name) => removeEventListener(name, start));
+    'requestIdleCallback' in window ? requestIdleCallback(callback, { timeout: 800 }) : setTimeout(callback, 100);
+  };
+  const arm = () => events.forEach((name) => addEventListener(name, start, { once: true, passive: true }));
+  if (document.readyState === 'complete') arm();
+  else addEventListener('load', arm, { once: true });
 }
 if (sceneToggle) {
   sceneToggle.hidden = false;
@@ -147,7 +154,7 @@ if (sceneToggle) {
     }
   });
 }
-if (sceneWanted()) whenIdle(startScene);
+if (sceneWanted()) whenEngaged(startScene);
 addEventListener('pagehide', (event) => {
   if (!event.persisted) stopScene();
 });
