@@ -133,3 +133,13 @@ body.world-ready .hero-copy h1:focus{outline:none}
 body.world-ready .hero-coordinate{display:none}
 
 @media(max-width:360px){.world-rail{gap:0;padding:3px}.world-rail a{width:20px}}
+
+/* Projetos com código ainda privado: rótulo sem link até a publicação. */
+.pending-link{display:inline-flex;align-items:center;font:12px/1.3 var(--mono);color:var(--muted);border:1px dashed var(--line);border-radius:14px;padding:7px 12px}
+.archive-row{display:grid;gap:20px}
+.archive-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.archive-list li{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--world-panel,var(--surface))}
+.archive-list h3{font-size:18px;margin:0 0 8px}
+.archive-list p{color:var(--muted);margin:0 0 16px;font-size:14px;line-height:1.55}
+.archive-list .text-link{font-size:12px}
+

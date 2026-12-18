@@ -93,10 +93,10 @@ export function mountScene(host, { english = false } = {}) {
   const logoGeometry = new THREE.PlaneGeometry(1.65, 1.65);
   const stations = [];
   const stationSpecs = [
-    { id: 'project-yoshi', z: -16, color: 0x8e83ff, file: 'yoshi-mark.png' },
+    { id: 'project-confere', z: -16, color: 0x8e83ff, file: 'confereai-logo.webp' },
     { id: 'project-bot', z: -32, color: 0x7b9fff, file: 'yoshi-community.webp' },
-    { id: 'project-confere', z: -48, color: 0x77d5f1, file: 'confereai-logo.webp' },
-    { id: 'project-confere-site', z: -64, color: 0x9eaaff, file: 'confereai-logo.webp' }
+    { id: 'project-homelab', z: -48, color: 0x77d5f1, file: 'homelab.svg' },
+    { id: 'project-tickets', z: -64, color: 0x9eaaff, file: 'tickets.svg' }
   ];
   stationSpecs.forEach((spec, index) => {
     const group = new THREE.Group();

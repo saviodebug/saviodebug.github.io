@@ -65,7 +65,7 @@ async function loadScene() {
   if (!host || sceneController || sceneLoading) return;
   sceneLoading = true;
   try {
-    const { mountScene } = await import('./hero-scene.bundle.js?v=four-projects-v1');
+    const { mountScene } = await import('./hero-scene.bundle.js?v=six-projects-v1');
     sceneController = mountScene(host, { english });
   } catch (error) {
     // The poster remains visible and the content works if WebGL or its module is unavailable.
@@ -110,7 +110,7 @@ if (themeToggle) {
 const filterGroup = document.querySelector('.project-filters');
 const projectRows = [...document.querySelectorAll('.project-row')];
 function filterProjects(category) {
-  const valid = ['all', 'desktop', 'automation', 'web'];
+  const valid = ['all', 'web', 'automation', 'infra'];
   if (!valid.includes(category)) return;
   let count = 0;
   projectRows.forEach(row => {
@@ -179,20 +179,23 @@ function runCommand(raw) {
       terminalLine(words('stack     linguagens e ferramentas', 'stack     languages and tools'));
       terminalLine(words('whoami    nome, graduação e trabalho', 'whoami    name, studies, and work'));
       terminalLine(words('contact   email e redes profissionais', 'contact   email and professional profiles'));
-      terminalLine(words('open yoshi | bot | confereai | portal: abrir projeto', 'open yoshi | bot | confereai | portal: open a project'));
+      terminalLine(words('open confereai | bot | homelab | tickets | watchdog | infra: abrir projeto', 'open confereai | bot | homelab | tickets | watchdog | infra: open a project'));
       terminalLine(words('clear     limpar terminal', 'clear     clear terminal'));
       break;
     case 'projects':
     case 'ls':
-      terminalLink('YOSHI Control Studio / Windows', '#project-yoshi');
-      terminalLink('YoshiBot / Python + Discord', '#project-bot');
       terminalLink('ConfereAí / Node.js + Manifest V3', '#project-confere');
-      terminalLink('ConfereAí (site) / HTML + CSS + JavaScript', '#project-confere-site');
+      terminalLink('YoshiBot / Python + Discord', '#project-bot');
+      terminalLink(words('Painel do homelab / Node.js + PostgreSQL', 'Homelab dashboard / Node.js + PostgreSQL'), '#project-homelab');
+      terminalLink(words('Tickets e verificação / Node.js + OAuth', 'Tickets and verification / Node.js + OAuth'), '#project-tickets');
+      terminalLink('yoshi-watchdog / GitHub Actions', '#project-watchdog');
+      terminalLink(words('Infraestrutura / Proxmox + PostgreSQL', 'Infrastructure / Proxmox + PostgreSQL'), '#project-infra');
       filterProjects('all');
       break;
     case 'stack':
       terminalLine('Python · Node.js · JavaScript · Express · discord.py');
       terminalLine('Supabase · PostgreSQL · SQL · Linux · Git');
+      terminalLine('Proxmox · Docker Compose · GitHub Actions · Vercel');
       terminalLine(words('Em estudo: Java / POO, C++ / CMake; experiências locais com Rust.', 'Studying: Java / OOP, C++ / CMake; local experience with Rust.'));
       terminalLink(words('Ver todas as tecnologias', 'See all technologies'), '#stack');
       break;
@@ -210,11 +213,13 @@ function runCommand(raw) {
     case 'clear':
       terminalOutput.replaceChildren();
       break;
-    case 'open yoshi':
+    case 'open confereai':
     case 'open bot':
-    case 'open portal':
-    case 'open confereai': {
-      const id = command === 'open yoshi' ? 'yoshi' : command === 'open bot' ? 'bot' : command === 'open portal' ? 'confere-site' : 'confere';
+    case 'open homelab':
+    case 'open tickets':
+    case 'open watchdog':
+    case 'open infra': {
+      const id = { 'open confereai': 'confere', 'open bot': 'bot', 'open homelab': 'homelab', 'open tickets': 'tickets', 'open watchdog': 'watchdog', 'open infra': 'infra' }[command];
       filterProjects('all');
       const row = document.getElementById(`project-${id}`);
       row.querySelector('details').open = true;
@@ -388,7 +393,7 @@ document.querySelectorAll('.footer-line a[href="#inicio"]').forEach(link => {
 const worldRail = document.createElement('nav');
 worldRail.className = 'world-rail';
 worldRail.setAttribute('aria-label', words('Etapas da viagem', 'Journey chapters'));
-[['inicio','00'],['project-yoshi','01'],['project-bot','02'],['project-confere','03'],['project-confere-site','04'],['stack','05'],['sobre','06'],['contato','07']].forEach(([id,number]) => {
+[['inicio','00'],['project-confere','01'],['project-bot','02'],['project-homelab','03'],['project-tickets','04'],['project-watchdog','05'],['project-infra','06'],['stack','07'],['sobre','08'],['contato','09']].forEach(([id,number]) => {
   const target = document.getElementById(id);
   const link = document.createElement('a');
   link.href = `#${id}`;
