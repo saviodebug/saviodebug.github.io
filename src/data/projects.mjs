@@ -96,8 +96,8 @@ export const projects = [
       en: 'AI-assisted support, moderation and automatic server failover.',
     },
     summary: {
-      pt: 'Bot de Discord em Python que atende tickets com IA, serve de assistente para a equipe no privado, modera a comunidade, registra logs e continua no ar quando o servidor principal cai, com troca automática para uma reserva.',
-      en: 'A Python Discord bot that answers support tickets with AI, works as a private assistant for the team, moderates the community, keeps logs and stays online when the main server goes down by failing over to a standby.',
+      pt: 'Bot de Discord em Python que atende tickets com IA, serve de assistente para a equipe no privado, modera a comunidade, registra logs e continua no ar quando o servidor de casa cai ou perde a internet: uma reserva na nuvem, já no ar e em espera, assume em cerca de 10 minutos e devolve o atendimento quando a casa volta.',
+      en: 'A Python Discord bot that answers support tickets with AI, works as a private assistant for the team, moderates the community, keeps logs and stays online when the home server goes down or loses its connection: a cloud standby, already running and waiting, takes over in about 10 minutes and hands back when home returns.',
     },
     problem: {
       pt: 'Responder tickets e moderar um servidor movimentado sem depender de alguém online o tempo todo, e sem parar quando o servidor de casa cai ou perde a internet.',
@@ -112,7 +112,7 @@ export const projects = [
         'Moderação: anti-spam com punição progressiva, comandos com checagem de hierarquia e verificação de membros.',
         'Logs de entrada e saída, mensagens apagadas e editadas, voz e cargos; avisos de vídeos e lives do YouTube.',
         'Recuperação depois de uma queda: responde os tickets que ficaram sem resposta e reprocessa o que chegou com o bot fora, sem repetir nada.',
-        'Contingência: só um servidor atende por vez, com lease e fencing token num PostgreSQL gerenciado e volta automática ao principal.',
+        'Contingência: uma reserva na nuvem fica em espera e assume se o servidor de casa sumir (lease de 8 minutos mais 2 de folga); só um servidor atende por vez, com lease e fencing token num PostgreSQL gerenciado, e o atendimento volta ao principal depois de 10 minutos estável.',
       ],
       en: [
         'AI ticket support: knowledge-base retrieval, several AI engines queued with fallbacks, answer checks before sending, and personal data stripped before any external call.',
@@ -122,7 +122,7 @@ export const projects = [
         'Moderation: anti-spam with progressive penalties, commands that check role hierarchy, and member verification.',
         'Logs for joins and leaves, deleted and edited messages, voice and roles; YouTube video and live alerts.',
         'Recovery after downtime: replies to tickets left unanswered and reprocesses what arrived while the bot was offline, without repeating anything.',
-        'Failover: only one server answers at a time, using a lease and fencing token in a managed PostgreSQL, with automatic return to the main server.',
+        'Failover: a cloud standby waits and takes over if the home server disappears (an 8-minute lease plus 2 minutes of slack); only one server answers at a time, using a lease and fencing token in a managed PostgreSQL, and service returns to the main server after 10 stable minutes.',
       ],
     },
     tech: ['Python', 'discord.py', 'asyncio', 'aiohttp', 'PostgreSQL', 'SQLite', 'OCR', 'LLMs', 'unittest'],
@@ -135,13 +135,13 @@ export const projects = [
         'Evitar dois bots ligados ao mesmo tempo numa troca de servidor: o líder renova um lease pelo relógio do banco e para sozinho, pelo relógio local, antes de o lease vencer.',
         'Ações que não podem se repetir levam a época do líder; um líder antigo não executa nada depois da troca.',
         'Levar o estado local (SQLite e JSON) junto com a liderança: cópia pela API de backup do SQLite, hash, verificação de integridade e escrita atômica.',
-        'Testar a contingência: testes de integração contra um PostgreSQL real simulam queda, oscilação curta e volta do principal. A versão atual tem 311 métodos de teste (contagem no código).',
+        'Testar a contingência: testes de integração contra um PostgreSQL real simulam queda, oscilação curta e volta do principal. A versão atual tem 332 métodos de teste (contagem no código). A reserva está no ar desde dezembro de 2026; uma troca real em produção ainda não precisou acontecer.',
       ],
       en: [
         'Never running two bots at once during failover: the leader renews a lease on the database clock and stops by itself, on the local clock, before the lease expires.',
         'Actions that must not repeat carry the leader epoch, so an old leader cannot act after a handover.',
         'Moving local state (SQLite and JSON) along with leadership: SQLite backup API copy, hashing, integrity check and atomic writes.',
-        'Testing failover: integration tests against a real PostgreSQL simulate a crash, a short network blip and the main server coming back. The current version has 311 test methods (counted in the code).',
+        'Testing failover: integration tests against a real PostgreSQL simulate a crash, a short network blip and the main server coming back. The current version has 332 test methods (counted in the code). The standby has been live since December 2026; a real production handover has not been needed yet.',
       ],
     },
     links: [
